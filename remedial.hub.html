@@ -79,9 +79,7 @@
     border: 1.5px solid rgba(228, 195, 106, 0.45);
     box-shadow: 0 10px 24px rgba(11, 29, 58, 0.16);
   }
-  .room-head {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
-  }
+  .room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .room-badge { font-size: 11px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.3px; }
   .room-live {
     font-size: 12px; font-weight: 800; background: rgba(228, 195, 106, 0.2);
@@ -179,6 +177,42 @@
     padding: 7px 10px; border-radius: 10px; margin-top: 5px; display: none;
   }
 
+  /* MOBILE-FIRST DIOCESE PICKER BUTTON & SHEET */
+  .picker-btn {
+    width: 100%; padding: 12px 13px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--ink); font-size: 14px; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+  }
+  .picker-btn.empty { color: var(--ink-soft); font-weight: 500; }
+  .picker-btn:active { border-color: var(--gold); background: #FFFDF7; }
+  .picker-caret { color: var(--gold); font-size: 13px; flex-shrink: 0; }
+
+  .dio-quick {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px;
+  }
+  .dio-chip {
+    padding: 6px 11px; border-radius: 99px; border: 1px solid var(--gold);
+    background: var(--gold-tint); color: var(--navy); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .dio-list {
+    max-height: 46vh; overflow-y: auto; border: 1px solid var(--line);
+    border-radius: 14px; background: #fff;
+  }
+  .dio-item {
+    width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line);
+    background: transparent; padding: 12px 14px; font-size: 14px; font-weight: 700;
+    color: var(--navy); font-family: inherit; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .dio-item:last-child { border-bottom: 0; }
+  .dio-item:active, .dio-item.selected { background: var(--gold-tint); color: var(--navy); }
+  .dio-custom-btn {
+    width: 100%; padding: 12px 14px; border: 0; background: var(--green-soft);
+    color: var(--green); font-size: 13px; font-weight: 800; font-family: inherit;
+    cursor: pointer; text-align: left; border-radius: 12px; margin-top: 8px;
+  }
+
   .btn-primary {
     width: 100%; padding: 13.5px; border-radius: 13px; border: 0;
     background: var(--navy); color: var(--gold-light); font-size: 15px; font-weight: 800;
@@ -210,14 +244,14 @@
     font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 9px; cursor: pointer;
   }
 
-  /* QR MODAL */
+  /* MODALS / SHEETS */
   .backdrop {
     position: fixed; inset: 0; z-index: 60; background: rgba(6, 16, 34, 0.62);
     backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center;
   }
   .backdrop.open { display: flex; }
   .sheet {
-    width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
     background: #fff; border-radius: 24px 24px 0 0; padding: 16px 18px 26px;
     border-top: 3px solid var(--gold); animation: slideUp 0.2s ease;
   }
@@ -287,7 +321,7 @@
       </div>
     </div>
 
-    <!-- STEP 1: CURRENT ROOM LOCK (WORKS FOR ANY NEW UNIVERSITY BLOCK/DORM) -->
+    <!-- STEP 1: CURRENT ROOM LOCK -->
     <div class="room-card">
       <div class="room-head">
         <span class="room-badge">📍 1. አሁን የቆምክበት ትክክለኛ ብሎክ እና ዶርም</span>
@@ -299,7 +333,6 @@
         <button id="btnGenF" onclick="selectGender('ሴት')">ሴቶች</button>
       </div>
 
-      <!-- Quick Block Chips (Tap or type any new block!) -->
       <div id="blkQuickRow" class="blk-quick"></div>
 
       <div class="room-inputs">
@@ -334,7 +367,6 @@
         ⚡ 2. በዚህ ዶርም ውስጥ ያለውን አባል መዝግብ
       </div>
 
-      <!-- Optional Quick Lookup from 1,566 List (Ignores old dorm, keeps current locked dorm!) -->
       <div class="search-box">
         <input id="rosterSearch" class="inp" placeholder="🔍 ከ1,566 ዝርዝር በስም ፈልግ (አማራጭ — ስምና ዘርፍ ራሱ ይሞላል)" oninput="onRosterSearch()">
         <div id="searchRes" class="search-res"></div>
@@ -382,9 +414,12 @@
         </div>
       </div>
 
+      <!-- MOBILE-FRIENDLY SEARCHABLE DIOCESE PICKER (WORKS ON ALL PHONES & PC) -->
       <label class="lbl">የመጡበት ሀገረ ስብከት *</label>
-      <input id="fDiocese" class="inp" list="dioceseList" placeholder="ሀገረ ስብከት ይፈልጉ ወይም ይጻፉ...">
-      <datalist id="dioceseList"></datalist>
+      <button type="button" id="dioTriggerBtn" class="picker-btn empty" onclick="openDiocesePicker()">
+        <span id="dioDisplayTxt">ሀገረ ስብከት ለመምረጥ እዚህ ይጫኑ...</span>
+        <span class="picker-caret">▼</span>
+      </button>
 
       <button id="submitRegBtn" class="btn-primary" onclick="submitRegistration()">✅ መዝግብና የቦት QR አውጣ</button>
     </div>
@@ -400,7 +435,22 @@
   </main>
 </div>
 
-<!-- 3. INSTANT BOT QR CODE HANDOFF MODAL -->
+<!-- 3. MOBILE SEARCHABLE DIOCESE PICKER SHEET -->
+<div id="dioBackdrop" class="backdrop" onclick="if(event.target===this)closeDiocesePicker()">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:8px">⛪ የመጡበትን ሀገረ ስብከት ይምረጡ</div>
+    <input id="dioSearchInp" class="inp" placeholder="🔍 በስም ፈልግ (ለምሳሌ፦ ጉራጌ፣ ሸዋ፣ ጎጃም፣ ወሎ...)" oninput="renderDioceseList()">
+
+    <div id="dioQuickWrap" class="dio-quick"></div>
+    <div id="dioListBox" class="dio-list"></div>
+    <div id="dioCustomWrap"></div>
+
+    <button type="button" class="btn-outline" onclick="closeDiocesePicker()">ዝጋ</button>
+  </div>
+</div>
+
+<!-- 4. INSTANT BOT QR CODE HANDOFF MODAL -->
 <div id="qrBackdrop" class="backdrop" onclick="if(event.target===this)closeQrModal()">
   <div class="sheet" style="text-align:center">
     <div class="handle"></div>
@@ -427,14 +477,37 @@
 
   var MALE_BLOCKS = ["B-201","B-202","B-203","B-204","B-205","B-206","B-207","B-208","B-215"];
   var FEMALE_BLOCKS = ["B-224","B-225","B-226","B-227","B-228","B-229","B-230","B-231","B-232","B-233","B-234","B-235","B-236","B-237"];
+  var QUICK_DIOCESES = [
+    "አዲስ አበባ ሀገረ ስብከት", "ጉራጌ ሀገረ ስብከት", "ምዕራብ ሸዋ ሀገረ ስብከት",
+    "ደቡብ ምዕራብ ሸዋ ሀገረ ስብከት", "ምሥራቅ ጎጃም ሀገረ ስብከት", "ደቡብ ወሎ ሀገረ ስብከት", "ወላይታና ዳውሮ ሀገረ ስብከት"
+  ];
+  var DEFAULT_DIOCESES = [
+    "አዲስ አበባ ሀገረ ስብከት", "ጉራጌ ሀገረ ስብከት", "ስልጤ ሀገረ ስብከት", "ሀዲያና ስልጤ ሀገረ ስብከት",
+    "ከምባታ ጠምባሮና ሀላባ ሀገረ ስብከት", "ወላይታና ዳውሮ ሀገረ ስብከት", "ሲዳማ ሀገረ ስብከት",
+    "ጌዴኦ ሀገረ ስብከት", "ጋሞና ጎፋ ሀገረ ስብከት", "ደቡብ ኦሞ ሀገረ ስብከት", "ካፋ ሸካና ቤንች ሸኮ ሀገረ ስብከት",
+    "ምዕራብ ሸዋ ሀገረ ስብከት", "ደቡብ ምዕራብ ሸዋ ሀገረ ስብከት", "ምሥራቅ ሸዋ ሀገረ ስብከት",
+    "ሰሜን ሸዋ (ኦሮሚያ) ሀገረ ስብከት", "ሰሜን ሸዋ (አማራ) ሀገረ ስብከት", "አርሲ ሀገረ ስብከት",
+    "ምዕራብ አርሲ ሀገረ ስብከት", "ባሌ ሀገረ ስብከት", "ቦረናና ጉጂ ሀገረ ስብከት", "ጅማ ሀገረ ስብከት",
+    "ኢሉባቦርና ቡኖ በደሌ ሀገረ ስብከት", "ምሥራቅ ወለጋ ሀገረ ስብከት", "ምዕራብ ወለጋ ሀገረ ስብከት",
+    "ቄለም ወለጋ ሀገረ ስብከት", "ሆሮ ጉዱሩ ወለጋ ሀገረ ስብከት", "ምሥራቅ ጎጃም ሀገረ ስብከት",
+    "ምዕራብ ጎጃም ሀገረ ስብከት", "አዊ ሀገረ ስብከት", "ባሕር ዳር ሀገረ ስብከት",
+    "ማዕከላዊ ጎንደር ሀገረ ስብከት", "ሰሜን ጎንደር ሀገረ ስብከት", "ደቡብ ጎንደር ሀገረ ስብከት",
+    "ምዕራብ ጎንደር ሀገረ ስብከት", "ደቡብ ወሎ ሀገረ ስብከት", "ሰሜን ወሎ ሀገረ ስብከት",
+    "ዋግ ኽምራ ሀገረ ስብከት", "ኦሮሞ ብሔረሰብ ዞን ሀገረ ስብከት", "ሐረር ሀገረ ስብከት",
+    "ድሬዳዋ ሀገረ ስብከት", "ምሥራቅ ሐረርጌ ሀገረ ስብከት", "ምዕራብ ሐረርጌ ሀገረ ስብከት",
+    "መቐለ ሀገረ ስብከት", "ማዕከላዊ ትግራይ (አክሱም) ሀገረ ስብከት", "ምሥራቃዊ ትግራይ (ዓዲግራት) ሀገረ ስብከት",
+    "ደቡባዊ ትግራይ ሀገረ ስብከት", "ሰሜን ምዕራብ ትግራይ ሀገረ ስብከት", "አፋር ሀገረ ስብከት",
+    "ሶማሌ (ጅግጅጋ) ሀገረ ስብከት", "ቤኒሻንጉል ጉሙዝ ሀገረ ስብከት", "ጋምቤላ ሀገረ ስብከት", "ሌላ / አልተጠቀሰም"
+  ];
 
   var APP = {
     pin: "", regName: "", botStartLink: "https://t.me/WKUGG_19_Bot?start=remedial",
-    roster: [], stats: { total: 0, male: 0, female: 0 }, dioceses: [],
+    roster: [], stats: { total: 0, male: 0, female: 0 }, dioceses: DEFAULT_DIOCESES.slice(),
     gender: "ወንድ",
     sessionCount: 0, recent: [],
     matchedRoster: null,
-    formLang: "አማርኛ", formSS: "አልተማርኩም", formStream: "Natural Science", formPriesthood: "የለም"
+    formLang: "አማርኛ", formSS: "አልተማርኩም", formStream: "Natural Science", formPriesthood: "የለም",
+    formDiocese: ""
   };
 
   function showToast(msg) {
@@ -529,14 +602,10 @@
   function hydrateApp(res) {
     APP.botStartLink = res.botStartLink || APP.botStartLink;
     APP.stats = res.stats || APP.stats;
-    APP.dioceses = res.dioceses || [];
+    APP.dioceses = (res.dioceses && res.dioceses.length) ? res.dioceses : DEFAULT_DIOCESES.slice();
     APP.roster = (res.roster || []).map(function(a) {
       return { rowId:a[0], gender:a[1], oldBlock:a[2], oldDorm:a[4], en:a[5], am:a[6], stream:a[7], status:a[8], remId:a[9] };
     });
-
-    document.getElementById("dioceseList").innerHTML = APP.dioceses.map(function(d) {
-      return '<option value="' + esc(d) + '">';
-    }).join("");
 
     document.getElementById("loginScreen").style.display = "none";
     document.getElementById("mainApp").style.display = "block";
@@ -650,6 +719,66 @@
     document.getElementById("roomLiveBadge").textContent = (b || "ብሎክ?") + " • " + (d ? ("ዶርም " + d) : "ዶርም?") + " (" + f + ")";
   }
 
+  /* MOBILE-FIRST DIOCESE PICKER SHEET */
+  function openDiocesePicker() {
+    document.getElementById("dioSearchInp").value = "";
+    document.getElementById("dioQuickWrap").innerHTML = QUICK_DIOCESES.map(function(d) {
+      var shortLbl = d.replace(" ሀገረ ስብከት", "");
+      return '<button type="button" class="dio-chip" onclick="selectDiocese(\'' + esc(d) + '\')">' + esc(shortLbl) + '</button>';
+    }).join("");
+    renderDioceseList();
+    document.getElementById("dioBackdrop").classList.add("open");
+  }
+
+  function closeDiocesePicker() {
+    document.getElementById("dioBackdrop").classList.remove("open");
+  }
+
+  function renderDioceseList() {
+    var rawQ = (document.getElementById("dioSearchInp").value || "").trim();
+    var q = rawQ.toLowerCase();
+    var filtered = APP.dioceses.filter(function(d) {
+      return !q || d.toLowerCase().indexOf(q) >= 0;
+    });
+
+    document.getElementById("dioQuickWrap").style.display = rawQ ? "none" : "flex";
+
+    var box = document.getElementById("dioListBox");
+    if (filtered.length > 0) {
+      box.style.display = "block";
+      box.innerHTML = filtered.map(function(d) {
+        var isSel = (APP.formDiocese === d);
+        return '<button type="button" class="dio-item ' + (isSel ? 'selected' : '') + '" onclick="selectDiocese(\'' + esc(d) + '\')">' +
+          '<span>' + esc(d) + '</span>' + (isSel ? '<span style="color:var(--green)">✓</span>' : '') + '</button>';
+      }).join("");
+    } else {
+      box.style.display = "none";
+      box.innerHTML = "";
+    }
+
+    var customWrap = document.getElementById("dioCustomWrap");
+    if (rawQ.length >= 2) {
+      var customVal = rawQ.indexOf("ሀገረ ስብከት") >= 0 ? rawQ : (rawQ + " ሀገረ ስብከት");
+      customWrap.innerHTML = '<button type="button" class="dio-custom-btn" onclick="selectDiocese(\'' + esc(customVal) + '\')">➕ «' + esc(customVal) + '» ብለህ አስገባ</button>';
+    } else {
+      customWrap.innerHTML = "";
+    }
+  }
+
+  function selectDiocese(val) {
+    APP.formDiocese = val;
+    var btn = document.getElementById("dioTriggerBtn");
+    var txt = document.getElementById("dioDisplayTxt");
+    if (val) {
+      txt.textContent = val;
+      btn.classList.remove("empty");
+    } else {
+      txt.textContent = "ሀገረ ስብከት ለመምረጥ እዚህ ይጫኑ...";
+      btn.classList.add("empty");
+    }
+    closeDiocesePicker();
+  }
+
   function onRosterSearch() {
     var q = (document.getElementById("rosterSearch").value || "").trim().toLowerCase();
     var box = document.getElementById("searchRes");
@@ -742,7 +871,7 @@
     var nameAm = document.getElementById("fNameAm").value.trim();
     if (/[A-Za-z]/.test(nameAm)) nameAm = quickLatinToAmharic(nameAm);
     var phone = document.getElementById("fPhone").value.replace(/\D/g, "");
-    var diocese = document.getElementById("fDiocese").value.trim() || "አልተጠቀሰም";
+    var diocese = APP.formDiocese || "አልተጠቀሰም";
 
     if (!nameAm || nameAm.length < 3) { showToast("እባክዎ የተማሪውን ሙሉ ስም (በአማርኛ) ያስገቡ።"); return; }
     if (!/^(?:0|251)?[79]\d{8}$/.test(phone)) { showToast("ትክክለኛ 10 አሃዝ ስልክ (09.../07...) ያስገቡ።"); return; }
@@ -785,7 +914,6 @@
       renderRecent();
       resetStudentFieldsOnly();
 
-      // Open Instant Bot QR Modal
       document.getElementById("qrNameAm").textContent = res.nameAm;
       document.getElementById("qrRemId").textContent = res.remId + " • " + res.block + " / ዶርም " + res.dorm;
       var link = res.botStartLink || APP.botStartLink;
@@ -807,7 +935,7 @@
     document.getElementById("rosterSearch").value = "";
     document.getElementById("fNameAm").value = "";
     document.getElementById("fPhone").value = "";
-    document.getElementById("fDiocese").value = "";
+    selectDiocese("");
     setLang("አማርኛ");
     setSS("አልተማርኩም");
     setPriesthood(APP.gender === "ወንድ" ? "የለም" : "-");
