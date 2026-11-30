@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ — የሬሜዲያል በየዶርም መመዝገቢያ</title>
+<title>ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ — ፈጣን የሬሜዲያል ምዝገባ</title>
 <style>
   :root {
     --bg: #F6F4EE;
@@ -11,11 +11,10 @@
     --ink: #0B192C;
     --ink-soft: #5A6B82;
     --navy: #0B1D3A;
-    --navy-deep: #061022;
     --gold: #B68D2C;
     --gold-light: #E4C36A;
-    --gold-tint: rgba(182, 141, 44, 0.13);
-    --line: rgba(11, 25, 44, 0.09);
+    --gold-tint: rgba(182, 141, 44, 0.14);
+    --line: rgba(11, 25, 44, 0.10);
     --green: #0E7C5B;
     --green-soft: #DCFCE7;
     --amber: #B45309;
@@ -27,7 +26,7 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Ethiopic", Roboto, sans-serif;
     background: var(--bg); color: var(--ink);
-    min-height: 100vh; padding-bottom: 40px; line-height: 1.5;
+    min-height: 100vh; padding-bottom: 44px; line-height: 1.5;
   }
 
   /* LOGIN GATE */
@@ -50,122 +49,111 @@
   .topbar {
     position: sticky; top: 0; z-index: 30;
     background: var(--navy); color: #fff;
-    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     border-bottom: 2px solid var(--gold-light);
   }
   .tb-title { font-size: 13.5px; font-weight: 800; color: #fff; }
   .tb-sub { font-size: 11px; color: var(--gold-light); }
-  .tb-actions { display: flex; gap: 8px; }
+  .tb-actions { display: flex; gap: 7px; }
   .tb-btn {
     border: 1px solid rgba(228, 195, 106, 0.45); background: rgba(255, 255, 255, 0.08);
     color: var(--gold-light); font-size: 11.5px; font-weight: 700;
     padding: 6px 11px; border-radius: 99px; cursor: pointer;
   }
 
-  .container { max-width: 680px; margin: 0 auto; padding: 14px 14px 0; }
+  .container { max-width: 640px; margin: 0 auto; padding: 12px 14px 0; }
 
   /* STATS STRIP */
-  .stats-bar {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
-  }
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
   .stat-box {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    padding: 10px 6px; text-align: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+    padding: 9px 4px; text-align: center;
   }
-  .stat-num { font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .stat-num { font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.2; }
   .stat-lbl { font-size: 10px; color: var(--ink-soft); font-weight: 700; margin-top: 2px; }
 
-  /* SEGMENTED GENDER & FLOOR */
-  .seg {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  /* ROOM LOCK CARD */
+  .room-card {
+    background: linear-gradient(145deg, #0B1D3A 0%, #132C55 100%);
+    color: #fff; border-radius: 18px; padding: 14px 15px; margin-bottom: 14px;
+    border: 1.5px solid rgba(228, 195, 106, 0.45);
+    box-shadow: 0 10px 24px rgba(11, 29, 58, 0.16);
   }
-  .seg-btn {
-    padding: 11px; border-radius: 13px; border: 1.5px solid var(--line);
-    background: var(--surface); color: var(--ink-soft); font-size: 13.5px; font-weight: 800;
-    cursor: pointer; transition: 0.15s;
+  .room-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
   }
-  .seg-btn.active {
-    background: var(--navy); color: var(--gold-light); border-color: var(--navy);
+  .room-badge { font-size: 11px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.3px; }
+  .room-live {
+    font-size: 12px; font-weight: 800; background: rgba(228, 195, 106, 0.2);
+    color: var(--gold-light); padding: 3px 10px; border-radius: 99px;
   }
+  .room-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+  .room-seg button {
+    padding: 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8);
+    font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .room-seg button.active { background: var(--gold-light); color: var(--navy); border-color: var(--gold-light); }
 
-  .sec-lbl {
-    font-size: 11.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px;
-    margin: 12px 0 7px; display: flex; justify-content: space-between; align-items: center;
+  .room-inputs { display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: 7px; align-items: end; }
+  .room-lbl { display: block; font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.78); margin-bottom: 3px; }
+  .room-inp {
+    width: 100%; padding: 9px 10px; border-radius: 10px; border: 1.5px solid rgba(228, 195, 106, 0.45);
+    background: #fff; color: var(--navy); font-size: 14px; font-weight: 800; outline: none; font-family: inherit;
   }
+  .dorm-stepper { display: flex; gap: 6px; margin-top: 9px; }
+  .step-btn {
+    flex: 1; padding: 8px; border-radius: 10px; border: 1px solid rgba(228, 195, 106, 0.45);
+    background: rgba(255,255,255,0.1); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .step-btn.next { background: var(--green); border-color: var(--green); color: #fff; }
 
-  /* BLOCK CHIPS */
-  .block-grid {
-    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;
+  .blk-quick {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px;
+    scrollbar-width: none;
   }
-  .blk-chip {
-    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-    padding: 8px 11px; border-radius: 12px; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; display: flex; align-items: center; gap: 6px;
+  .blk-quick::-webkit-scrollbar { display: none; }
+  .bq-chip {
+    flex-shrink: 0; padding: 5px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+    color: #fff; cursor: pointer;
   }
-  .blk-chip .cnt {
-    font-size: 10.5px; font-weight: 700; color: var(--ink-soft);
-    background: var(--bg); padding: 1px 6px; border-radius: 99px;
-  }
-  .blk-chip.active {
-    background: var(--navy); color: var(--gold-light); border-color: var(--navy);
-  }
-  .blk-chip.active .cnt { background: rgba(228, 195, 106, 0.22); color: #fff; }
+  .bq-chip.active { background: var(--gold-light); color: var(--navy); border-color: var(--gold-light); }
 
-  /* FLOOR TABS */
-  .floor-row { display: flex; gap: 7px; margin-bottom: 10px; }
-  .fl-btn {
-    flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--ink-soft); font-size: 12px; font-weight: 800; cursor: pointer;
+  /* MAIN FORM CARD */
+  .form-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 15px 15px 18px; box-shadow: 0 8px 24px rgba(11, 25, 44, 0.05);
   }
-  .fl-btn.active { background: var(--gold-tint); color: var(--navy); border-color: var(--gold); }
-
-  /* DORM GRID */
-  .dorm-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
-    gap: 7px; margin-bottom: 16px;
+  .search-box { position: relative; margin-bottom: 10px; }
+  .search-res {
+    position: relative; background: #FFFDF7; border: 1.5px solid var(--gold);
+    border-radius: 12px; margin-top: 5px; max-height: 220px; overflow-y: auto; display: none;
   }
-  .dorm-btn {
-    padding: 10px 4px; border-radius: 11px; border: 1.5px solid var(--line);
-    background: var(--surface); text-align: center; cursor: pointer;
-    transition: transform 0.12s;
+  .sr-item {
+    padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .dorm-btn:active { transform: scale(0.95); }
-  .dorm-btn .d-num { font-size: 13.5px; font-weight: 800; color: var(--navy); }
-  .dorm-btn .d-sub { font-size: 10px; font-weight: 700; color: var(--ink-soft); margin-top: 1px; }
-  .dorm-btn.has-reg { border-color: var(--green); background: #F0FDF4; }
-  .dorm-btn.active { background: var(--navy); border-color: var(--navy); }
-  .dorm-btn.active .d-num { color: var(--gold-light); }
-  .dorm-btn.active .d-sub { color: rgba(255, 255, 255, 0.8); }
-
-  /* STUDENT ROSTER LIST */
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    overflow: hidden; box-shadow: 0 8px 24px rgba(11, 25, 44, 0.05);
-  }
-  .stu-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 13px 14px; border-bottom: 1px solid var(--line);
-  }
-  .stu-row:last-child { border-bottom: 0; }
-  .stu-info { flex: 1; min-width: 0; cursor: pointer; }
-  .stu-am { font-size: 14.5px; font-weight: 800; color: var(--navy); }
-  .stu-en { font-size: 11.5px; color: var(--ink-soft); margin-top: 1px; }
-  .stu-tags { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
-  .tag {
+  .sr-item:last-child { border-bottom: 0; }
+  .sr-item:active { background: var(--gold-tint); }
+  .sr-am { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+  .sr-sub { font-size: 11px; color: var(--ink-soft); }
+  .sr-tag {
     font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
-    background: var(--bg); color: var(--ink-soft);
+    background: var(--gold-tint); color: var(--navy); flex-shrink: 0;
   }
-  .tag.reg { background: var(--green-soft); color: var(--green); }
-  .tag.abs { background: var(--amber-soft); color: var(--amber); }
+  .sr-tag.done { background: var(--green-soft); color: var(--green); }
 
-  .stu-acts { display: flex; gap: 6px; flex-shrink: 0; }
-  .btn-sm {
-    border: 0; border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+  .matched-pill {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--green-soft); color: var(--green); padding: 7px 11px;
+    border-radius: 10px; font-size: 11.5px; font-weight: 800; margin-bottom: 8px;
   }
-  .btn-reg { background: var(--navy); color: var(--gold-light); }
-  .btn-abs { background: var(--bg); color: var(--ink-soft); border: 1px solid var(--line); }
+  .matched-pill button {
+    border: 0; background: rgba(14,124,91,0.15); color: var(--green);
+    font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; cursor: pointer;
+  }
 
-  /* INPUTS & BUTTONS */
   .lbl { display: block; font-size: 12px; font-weight: 800; color: var(--navy); margin: 11px 0 4px; }
   .inp {
     width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line);
@@ -175,16 +163,26 @@
   .pill-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .pill-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
   .pill-opt {
-    padding: 10px 8px; border-radius: 11px; border: 1.5px solid var(--line);
+    padding: 10px 7px; border-radius: 11px; border: 1.5px solid var(--line);
     background: #fff; color: var(--ink-soft); font-size: 12.5px; font-weight: 800;
     cursor: pointer; text-align: center;
   }
   .pill-opt.active { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
 
+  .am-row { display: flex; gap: 6px; }
+  .am-conv-btn {
+    flex-shrink: 0; padding: 0 12px; border-radius: 11px; border: 1.5px solid var(--gold);
+    background: var(--gold-tint); color: var(--navy); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .hint-warn {
+    font-size: 11.5px; color: var(--amber); background: var(--amber-soft);
+    padding: 7px 10px; border-radius: 10px; margin-top: 5px; display: none;
+  }
+
   .btn-primary {
-    width: 100%; padding: 13px; border-radius: 13px; border: 0;
-    background: var(--navy); color: var(--gold-light); font-size: 14.5px; font-weight: 800;
-    cursor: pointer; margin-top: 14px;
+    width: 100%; padding: 13.5px; border-radius: 13px; border: 0;
+    background: var(--navy); color: var(--gold-light); font-size: 15px; font-weight: 800;
+    cursor: pointer; margin-top: 15px;
   }
   .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-outline {
@@ -193,7 +191,26 @@
     cursor: pointer; margin-top: 8px;
   }
 
-  /* MODALS / SHEETS */
+  /* RECENT IN THIS SESSION */
+  .recent-wrap { margin-top: 14px; }
+  .sec-lbl {
+    font-size: 11.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px;
+    margin-bottom: 6px; display: flex; justify-content: space-between;
+  }
+  .recent-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  }
+  .rec-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 13px; border-bottom: 1px solid var(--line); font-size: 12.5px;
+  }
+  .rec-row:last-child { border-bottom: 0; }
+  .qr-mini {
+    border: 1px solid var(--line); background: var(--bg); color: var(--navy);
+    font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 9px; cursor: pointer;
+  }
+
+  /* QR MODAL */
   .backdrop {
     position: fixed; inset: 0; z-index: 60; background: rgba(6, 16, 34, 0.62);
     backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center;
@@ -206,15 +223,6 @@
   }
   @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   .handle { width: 40px; height: 4px; background: var(--line); border-radius: 99px; margin: 0 auto 12px; }
-  .hint-warn {
-    font-size: 11.5px; color: var(--amber); background: var(--amber-soft);
-    padding: 7px 10px; border-radius: 10px; margin-top: 5px; display: none;
-  }
-  .am-row { display: flex; gap: 6px; }
-  .am-conv-btn {
-    flex-shrink: 0; padding: 0 11px; border-radius: 11px; border: 1.5px solid var(--gold);
-    background: var(--gold-tint); color: var(--navy); font-size: 11.5px; font-weight: 800; cursor: pointer;
-  }
   .toast {
     position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
     background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 99px;
@@ -231,25 +239,25 @@
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
     <span class="login-badge">☧ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</span>
-    <div class="login-title">የ2019 ሬሜዲያል በየዶርም መመዝገቢያ</div>
-    <div class="login-sub">በየዶርም እየዞሩ የግቢ ጉባኤ አባላትን በፍጥነት ወደ Master_Remedial ለመመዝገብ እና ወዲያውኑ ቦቱን ለማስጀመር ይግቡ።</div>
+    <div class="login-title">ፈጣን የ2019 ሬሜዲያል በየዶርም መመዝገቢያ</div>
+    <div class="login-sub">የገባህበትን ብሎክና ዶርም አንድ ጊዜ ቆልፈህ፣ ተማሪዎችን ባሉበት ትክክለኛ ዶርም ወደ Master_Remedial በፍጥነት መዝግብ።</div>
 
     <label class="lbl">የመዝጋቢው ሙሉ ስም</label>
-    <input id="regNameInp" class="inp" placeholder="ለምሳሌ፦ አቤል ተስፋዬ">
+    <input id="regNameInp" class="inp" placeholder="ለምሳሌ፦ ዳግም ሲሳይ">
 
     <label class="lbl">የመዝጋቢዎች የይለፍ ኮድ (PIN)</label>
     <input id="pinInp" class="inp" type="password" placeholder="PIN ያስገቡ (WKU2019)" style="letter-spacing:2px;font-weight:800">
 
-    <button id="loginBtn" class="btn-primary" onclick="doLogin()">ግባና የዶርም ዝርዝር ጫን</button>
+    <button id="loginBtn" class="btn-primary" onclick="doLogin()">ግባና ምዝገባ ጀምር</button>
     <div id="loginErr" style="color:var(--crimson);font-size:12px;font-weight:700;margin-top:10px;text-align:center"></div>
   </div>
 </div>
 
-<!-- 2. MAIN DOOR-TO-DOOR REGISTRAR APP -->
+<!-- 2. MAIN FAST ROOM-LOCK REGISTRAR APP -->
 <div id="mainApp" style="display:none">
   <header class="topbar">
     <div>
-      <div class="tb-title">☧ ሬሜዲያል በየዶርም ምዝገባ</div>
+      <div class="tb-title">☧ ፈጣን በየዶርም ምዝገባ</div>
       <div class="tb-sub" id="tbRegName">መዝጋቢ</div>
     </div>
     <div class="tb-actions">
@@ -279,101 +287,121 @@
       </div>
     </div>
 
-    <!-- Search across current block / all -->
-    <input id="quickSearch" class="inp" placeholder="🔍 ፈጣን ፍለጋ በስም ወይም በዶርም ቁጥር..." oninput="renderDormStudents()" style="margin-bottom:12px">
+    <!-- STEP 1: CURRENT ROOM LOCK (WORKS FOR ANY NEW UNIVERSITY BLOCK/DORM) -->
+    <div class="room-card">
+      <div class="room-head">
+        <span class="room-badge">📍 1. አሁን የቆምክበት ትክክለኛ ብሎክ እና ዶርም</span>
+        <span class="room-live" id="roomLiveBadge">አልተመረጠም</span>
+      </div>
 
-    <!-- Gender Selector -->
-    <div class="seg">
-      <button id="btnGenM" class="seg-btn active" onclick="selectGender('ወንድ')">ወንዶች (7 ብሎክ)</button>
-      <button id="btnGenF" class="seg-btn" onclick="selectGender('ሴት')">ሴቶች (12 ብሎክ)</button>
-    </div>
+      <div class="room-seg">
+        <button id="btnGenM" class="active" onclick="selectGender('ወንድ')">ወንዶች</button>
+        <button id="btnGenF" onclick="selectGender('ሴት')">ሴቶች</button>
+      </div>
 
-    <!-- Block Chips -->
-    <div class="sec-lbl"><span>1. ብሎክ ይምረጡ</span><span id="blkStatLbl"></span></div>
-    <div id="blockGrid" class="block-grid"></div>
+      <!-- Quick Block Chips (Tap or type any new block!) -->
+      <div id="blkQuickRow" class="blk-quick"></div>
 
-    <!-- Floor Tabs -->
-    <div class="sec-lbl"><span>2. ፎቅ እና ዶርም ይምረጡ</span><span id="dormCountLbl"></span></div>
-    <div id="floorRow" class="floor-row"></div>
-    <div id="dormGrid" class="dorm-grid"></div>
-
-    <!-- Students in Selected Dorm -->
-    <div class="sec-lbl">
-      <span id="stuListTitle">3. የዶርሙ ተማሪዎች</span>
-      <button class="btn-sm btn-reg" style="padding:5px 10px;font-size:11px" onclick="openWalkInModal()">+ አዲስ / ዶርም የቀየረ</button>
-    </div>
-    <div id="studentList" class="card"></div>
-  </main>
-</div>
-
-<!-- 3. REGISTRATION SHEET (AMHARIC NAME ENFORCED) -->
-<div id="regBackdrop" class="backdrop" onclick="if(event.target===this)closeModals()">
-  <div class="sheet">
-    <div class="handle"></div>
-    <div style="font-size:16px;font-weight:800;color:var(--navy)" id="mTitle">ተማሪ መዝግብ</div>
-    <div style="font-size:12px;color:var(--ink-soft);margin-bottom:10px" id="mMeta"></div>
-
-    <label class="lbl">ሙሉ ስም (በአማርኛ — Master_Remedial ላይ የሚገባ) *</label>
-    <div class="am-row">
-      <input id="fNameAm" class="inp" placeholder="ሙሉ ስም በአማርኛ ይጻፉ..." oninput="checkAmharicWarning()">
-      <button type="button" class="am-conv-btn" onclick="forceConvertField()">አማርኛ</button>
-    </div>
-    <div id="amWarn" class="hint-warn">⚠️ የእንግሊዝኛ ፊደል አለበት — «አማርኛ» ቁልፍን ይጫኑ ወይም በአማርኛ ያስተካክሉ (ሲመዘገብ ወደ አማርኛ ይቀየራል)።</div>
-
-    <label class="lbl">ዋና ስልክ ቁጥር (SMS / Telegram — 10 አሃዝ) *</label>
-    <input id="fPhone" class="inp" type="tel" inputmode="numeric" maxlength="13" placeholder="09xxxxxxxx ወይም 07xxxxxxxx">
-
-    <!-- Walk-in extra fields (hidden for roster students) -->
-    <div id="walkInFields" style="display:none">
-      <div class="pill-row" style="margin-top:8px">
+      <div class="room-inputs">
         <div>
-          <label class="lbl">ብሎክ *</label>
-          <input id="fBlock" class="inp" placeholder="B-207">
+          <label class="room-lbl">ብሎክ (ማንኛውም ብሎክ ይጻፋል)</label>
+          <input id="curBlock" class="room-inp" placeholder="B-207" oninput="onRoomInputChanged()">
         </div>
         <div>
-          <label class="lbl">ዶርም ቁጥር *</label>
-          <input id="fDorm" class="inp" placeholder="001">
+          <label class="room-lbl">ዶርም ቁጥር</label>
+          <input id="curDorm" class="room-inp" inputmode="numeric" placeholder="001" oninput="onDormNumberTyped()">
+        </div>
+        <div>
+          <label class="room-lbl">ፎቅ</label>
+          <select id="curFloor" class="room-inp" onchange="updateRoomBadge()">
+            <option value="Ground">Ground</option>
+            <option value="1st">1st</option>
+            <option value="2nd">2nd</option>
+            <option value="3rd">3rd</option>
+          </select>
         </div>
       </div>
+
+      <div class="dorm-stepper">
+        <button type="button" class="step-btn" onclick="stepDorm(-1)">◂ ቀዳሚ ዶርም</button>
+        <button type="button" class="step-btn next" onclick="stepDorm(1)">ቀጣይ ዶርም (+1) ▸</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: FAST STUDENT ENTRY FORM -->
+    <div class="form-card">
+      <div style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:8px">
+        ⚡ 2. በዚህ ዶርም ውስጥ ያለውን አባል መዝግብ
+      </div>
+
+      <!-- Optional Quick Lookup from 1,566 List (Ignores old dorm, keeps current locked dorm!) -->
+      <div class="search-box">
+        <input id="rosterSearch" class="inp" placeholder="🔍 ከ1,566 ዝርዝር በስም ፈልግ (አማራጭ — ስምና ዘርፍ ራሱ ይሞላል)" oninput="onRosterSearch()">
+        <div id="searchRes" class="search-res"></div>
+      </div>
+
+      <div id="matchedPill" class="matched-pill">
+        <span id="matchedTxt"></span>
+        <button type="button" onclick="clearMatchedRoster()">አጽዳ ✕</button>
+      </div>
+
+      <label class="lbl">ሙሉ ስም (በአማርኛ — Master_Remedial ላይ የሚገባ) *</label>
+      <div class="am-row">
+        <input id="fNameAm" class="inp" placeholder="ሙሉ ስም በአማርኛ ይጻፉ..." oninput="checkAmharicWarning()">
+        <button type="button" class="am-conv-btn" onclick="forceConvertField()">አማርኛ</button>
+      </div>
+      <div id="amWarn" class="hint-warn">⚠️ የእንግሊዝኛ ፊደል አለበት — «አማርኛ» ቁልፍን ይጫኑ ወይም በአማርኛ ያስተካክሉ (ሲመዘገብ ወደ አማርኛ ይቀየራል)።</div>
+
+      <label class="lbl">ዋና ስልክ ቁጥር (SMS / Telegram — 10 አሃዝ) *</label>
+      <input id="fPhone" class="inp" type="tel" inputmode="numeric" maxlength="13" placeholder="09xxxxxxxx ወይም 07xxxxxxxx">
+
       <label class="lbl">የትምህርት ዘርፍ (Stream) *</label>
       <div class="pill-row">
         <button type="button" id="stNatBtn" class="pill-opt active" onclick="setStream('Natural Science')">Natural Science</button>
         <button type="button" id="stSocBtn" class="pill-opt" onclick="setStream('Social Science')">Social Science</button>
       </div>
-    </div>
 
-    <label class="lbl">ቋንቋ *</label>
-    <div class="pill-row">
-      <button type="button" id="langAmBtn" class="pill-opt active" onclick="setLang('አማርኛ')">አማርኛ</button>
-      <button type="button" id="langOrBtn" class="pill-opt" onclick="setLang('Afaan Oromoo')">Afaan Oromoo</button>
-    </div>
-
-    <label class="lbl">የሰንበት ትምህርት ቤት ሁኔታ *</label>
-    <div class="pill-row">
-      <button type="button" id="ssYesBtn" class="pill-opt" onclick="setSS('ተምሬያለሁ (አባል ነበርኩ)')">ተምሬያለሁ (አባል ነበርኩ)</button>
-      <button type="button" id="ssNoBtn" class="pill-opt active" onclick="setSS('አልተማርኩም')">አልተማርኩም</button>
-    </div>
-
-    <div id="priesthoodWrap">
-      <label class="lbl">የክህነት ሁኔታ (ለወንዶች) *</label>
-      <div class="pill-row-3">
-        <button type="button" id="prNoBtn" class="pill-opt active" onclick="setPriesthood('የለም')">የለውም</button>
-        <button type="button" id="prDeacBtn" class="pill-opt" onclick="setPriesthood('ዲቁና (ዲ/ን)')">ዲቁና (ዲ/ን)</button>
-        <button type="button" id="prPrstBtn" class="pill-opt" onclick="setPriesthood('ቅስና (ቀሲስ)')">ቅስና (ቀሲስ)</button>
+      <label class="lbl">ቋንቋ *</label>
+      <div class="pill-row">
+        <button type="button" id="langAmBtn" class="pill-opt active" onclick="setLang('አማርኛ')">አማርኛ</button>
+        <button type="button" id="langOrBtn" class="pill-opt" onclick="setLang('Afaan Oromoo')">Afaan Oromoo</button>
       </div>
+
+      <label class="lbl">የሰንበት ትምህርት ቤት ሁኔታ *</label>
+      <div class="pill-row">
+        <button type="button" id="ssYesBtn" class="pill-opt" onclick="setSS('ተምሬያለሁ (አባል ነበርኩ)')">ተምሬያለሁ (አባል ነበርኩ)</button>
+        <button type="button" id="ssNoBtn" class="pill-opt active" onclick="setSS('አልተማርኩም')">አልተማርኩም</button>
+      </div>
+
+      <div id="priesthoodWrap">
+        <label class="lbl">የክህነት ሁኔታ (ለወንዶች) *</label>
+        <div class="pill-row-3">
+          <button type="button" id="prNoBtn" class="pill-opt active" onclick="setPriesthood('የለም')">የለውም</button>
+          <button type="button" id="prDeacBtn" class="pill-opt" onclick="setPriesthood('ዲቁና (ዲ/ን)')">ዲቁና (ዲ/ን)</button>
+          <button type="button" id="prPrstBtn" class="pill-opt" onclick="setPriesthood('ቅስና (ቀሲስ)')">ቅስና (ቀሲስ)</button>
+        </div>
+      </div>
+
+      <label class="lbl">የመጡበት ሀገረ ስብከት *</label>
+      <input id="fDiocese" class="inp" list="dioceseList" placeholder="ሀገረ ስብከት ይፈልጉ ወይም ይጻፉ...">
+      <datalist id="dioceseList"></datalist>
+
+      <button id="submitRegBtn" class="btn-primary" onclick="submitRegistration()">✅ መዝግብና የቦት QR አውጣ</button>
     </div>
 
-    <label class="lbl">የመጡበት ሀገረ ስብከት *</label>
-    <input id="fDiocese" class="inp" list="dioceseList" placeholder="ሀገረ ስብከት ይፈልጉ ወይም ይጻፉ...">
-    <datalist id="dioceseList"></datalist>
-
-    <button id="submitRegBtn" class="btn-primary" onclick="submitRegistration()">✅ መዝግብና የቦት QR አውጣ</button>
-    <button class="btn-outline" onclick="closeModals()">ይቅር</button>
-  </div>
+    <!-- RECENTLY REGISTERED IN THIS SESSION -->
+    <div id="recentWrap" class="recent-wrap" style="display:none">
+      <div class="sec-lbl">
+        <span>✅ አሁን የመዘገብካቸው</span>
+        <span id="recentCnt">0</span>
+      </div>
+      <div id="recentList" class="recent-card"></div>
+    </div>
+  </main>
 </div>
 
-<!-- 4. INSTANT BOT QR CODE HANDOFF MODAL -->
-<div id="qrBackdrop" class="backdrop" onclick="if(event.target===this)closeModals()">
+<!-- 3. INSTANT BOT QR CODE HANDOFF MODAL -->
+<div id="qrBackdrop" class="backdrop" onclick="if(event.target===this)closeQrModal()">
   <div class="sheet" style="text-align:center">
     <div class="handle"></div>
     <div style="font-size:13px;font-weight:800;color:var(--green);margin-bottom:4px">✅ በMaster_Remedial ላይ ተመዝግቧል!</div>
@@ -388,22 +416,24 @@
     </div>
     <div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px" id="qrRepHint"></div>
 
-    <button class="btn-primary" style="background:var(--green);color:#fff" onclick="closeModals()">ቀጣይ ተማሪ ▸</button>
+    <button class="btn-primary" style="background:var(--green);color:#fff" onclick="closeQrModal()">በዚሁ ዶርም ቀጣይ ተማሪ ▸</button>
     <button class="btn-outline" onclick="copyBotLink()">📋 የቦቱን ሊንክ ኮፒ አድርግ (ካሜራ ከሌለው)</button>
   </div>
 </div>
 
 <script>
-  // 🔗 ለGitHub Pages Standalone ሁነታ የApps Script /exec ሊንክ (ከ1.txt)
   var STANDALONE_API_URL = "https://script.google.com/macros/s/AKfycbzcB84pn8jd3mFZgVLNLRVPqbH-xVIYMMj8hvEacUtEhcDJ0Wtfnpoy06XGJhf8VOAL/exec";
   var IS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
 
+  var MALE_BLOCKS = ["B-201","B-202","B-203","B-204","B-205","B-206","B-207","B-208","B-215"];
+  var FEMALE_BLOCKS = ["B-224","B-225","B-226","B-227","B-228","B-229","B-230","B-231","B-232","B-233","B-234","B-235","B-236","B-237"];
+
   var APP = {
     pin: "", regName: "", botStartLink: "https://t.me/WKUGG_19_Bot?start=remedial",
-    roster: [], stats: { total: 0, male: 0, female: 0, byBlock: {} }, dioceses: [],
-    gender: "ወንድ", block: "", floor: "ALL", dorm: "",
-    sessionCount: 0,
-    activeStudent: null,
+    roster: [], stats: { total: 0, male: 0, female: 0 }, dioceses: [],
+    gender: "ወንድ",
+    sessionCount: 0, recent: [],
+    matchedRoster: null,
     formLang: "አማርኛ", formSS: "አልተማርኩም", formStream: "Natural Science", formPriesthood: "የለም"
   };
 
@@ -416,7 +446,6 @@
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
-  // Dual-mode Transport (Apps Script google.script.run OR GitHub Pages fetch with text/plain no-CORS-preflight)
   function callBackend(action, payload, onOk, onErr) {
     if (IS_GAS) {
       var runner = google.script.run.withSuccessHandler(onOk).withFailureHandler(function(e) {
@@ -424,7 +453,6 @@
       });
       if (action === "bootstrap") runner.apiRemBootstrap(payload.pin, payload.regName);
       else if (action === "register") runner.apiRemRegister(payload);
-      else if (action === "markStatus") runner.apiRemMarkStatus(payload.pin, payload.rowId, payload.status);
     } else {
       var body = Object.assign({ remedialAction: action }, payload);
       fetch(STANDALONE_API_URL, {
@@ -434,11 +462,10 @@
       })
       .then(function(r) { return r.json(); })
       .then(onOk)
-      .catch(function(err) { if (onErr) onErr("ኢንተርኔት አልተገኘም ወይም ሰርቨሩ አልመለሰም።"); });
+      .catch(function() { if (onErr) onErr("ኢንተርኔት አልተገኘም ወይም ሰርቨሩ አልመለሰም።"); });
     }
   }
 
-  // Client-side instant English -> Amharic phonetic helper
   function quickLatinToAmharic(str) {
     if (!str || (/[\u1200-\u137F]/.test(str) && !/[A-Za-z]/.test(str))) return str;
     var fidel = {
@@ -485,7 +512,7 @@
     btn.disabled = true; btn.textContent = "በመጫን ላይ...";
 
     callBackend("bootstrap", { pin: pin, regName: name }, function(res) {
-      btn.disabled = false; btn.textContent = "ግባና የዶርም ዝርዝር ጫን";
+      btn.disabled = false; btn.textContent = "ግባና ምዝገባ ጀምር";
       if (!res || !res.ok) {
         err.textContent = (res && res.msg) ? res.msg : "መግባት አልተቻለም።";
         return;
@@ -494,7 +521,7 @@
       try { localStorage.setItem("REM_AUTH", JSON.stringify({ pin: pin, regName: name })); } catch(e){}
       hydrateApp(res);
     }, function(eMsg) {
-      btn.disabled = false; btn.textContent = "ግባና የዶርም ዝርዝር ጫን";
+      btn.disabled = false; btn.textContent = "ግባና ምዝገባ ጀምር";
       err.textContent = eMsg;
     });
   }
@@ -504,7 +531,7 @@
     APP.stats = res.stats || APP.stats;
     APP.dioceses = res.dioceses || [];
     APP.roster = (res.roster || []).map(function(a) {
-      return { rowId:a[0], gender:a[1], block:a[2], floor:a[3], dorm:a[4], en:a[5], am:a[6], stream:a[7], status:a[8], remId:a[9] };
+      return { rowId:a[0], gender:a[1], oldBlock:a[2], oldDorm:a[4], en:a[5], am:a[6], stream:a[7], status:a[8], remId:a[9] };
     });
 
     document.getElementById("dioceseList").innerHTML = APP.dioceses.map(function(d) {
@@ -515,13 +542,25 @@
     document.getElementById("mainApp").style.display = "block";
     document.getElementById("tbRegName").textContent = "መዝጋቢ፦ " + APP.regName;
     updateStatsUI();
+
+    try {
+      var savedRoom = JSON.parse(localStorage.getItem("REM_ROOM") || "null");
+      if (savedRoom) {
+        APP.gender = savedRoom.gender || "ወንድ";
+        document.getElementById("curBlock").value = savedRoom.block || "";
+        document.getElementById("curDorm").value = savedRoom.dorm || "";
+        document.getElementById("curFloor").value = savedRoom.floor || "Ground";
+      }
+    } catch(e){}
+
     selectGender(APP.gender || "ወንድ");
+    updateRoomBadge();
   }
 
   function refreshData() {
     showToast("በማደስ ላይ...");
     callBackend("bootstrap", { pin: APP.pin, regName: APP.regName }, function(res) {
-      if (res && res.ok) { hydrateApp(res); showToast("ዝርዝሩ ታድሷል!"); }
+      if (res && res.ok) { hydrateApp(res); showToast("መረጃው ታድሷል!"); }
     }, function(m) { showToast(m); });
   }
 
@@ -541,170 +580,126 @@
     APP.gender = g;
     document.getElementById("btnGenM").classList.toggle("active", g === "ወንድ");
     document.getElementById("btnGenF").classList.toggle("active", g === "ሴት");
+    document.getElementById("priesthoodWrap").style.display = (g === "ወንድ") ? "block" : "none";
+    setPriesthood(g === "ወንድ" ? "የለም" : "-");
 
-    var blkMap = {};
-    APP.roster.forEach(function(s) {
-      if (s.gender !== g) return;
-      if (!blkMap[s.block]) blkMap[s.block] = { total: 0, reg: 0 };
-      blkMap[s.block].total++;
-      if (s.status === "REGISTERED") blkMap[s.block].reg++;
-    });
-
-    var blocks = Object.keys(blkMap).sort(function(a, b) { return blkMap[b].total - blkMap[a].total; });
-    if (blocks.indexOf(APP.block) === -1) APP.block = blocks[0] || "";
-
-    document.getElementById("blockGrid").innerHTML = blocks.map(function(b) {
-      var info = blkMap[b];
-      return '<button class="blk-chip ' + (b === APP.block ? 'active' : '') + '" onclick="selectBlock(\'' + esc(b) + '\')">' +
-        '<span>' + esc(b) + '</span><span class="cnt">' + info.reg + '/' + info.total + '</span></button>';
+    var list = (g === "ወንድ") ? MALE_BLOCKS : FEMALE_BLOCKS;
+    var curB = document.getElementById("curBlock").value.trim().toUpperCase();
+    document.getElementById("blkQuickRow").innerHTML = list.map(function(b) {
+      return '<button type="button" class="bq-chip ' + (b === curB ? 'active' : '') + '" onclick="pickQuickBlock(\'' + b + '\')">' + b + '</button>';
     }).join("");
-
-    selectBlock(APP.block);
+    saveRoomPref();
+    updateRoomBadge();
   }
 
-  function selectBlock(blk) {
-    APP.block = blk;
-    APP.floor = "ALL";
-    document.querySelectorAll(".blk-chip").forEach(function(el) {
-      el.classList.toggle("active", el.querySelector("span").textContent === blk);
+  function pickQuickBlock(b) {
+    document.getElementById("curBlock").value = b;
+    document.querySelectorAll(".bq-chip").forEach(function(el) {
+      el.classList.toggle("active", el.textContent === b);
     });
-
-    var inBlk = APP.roster.filter(function(s) { return s.gender === APP.gender && s.block === blk; });
-    var regCnt = inBlk.filter(function(s) { return s.status === "REGISTERED"; }).length;
-    document.getElementById("blkStatLbl").textContent = blk + " (" + regCnt + "/" + inBlk.length + " ተመዝግበዋል)";
-
-    var floors = ["ALL"];
-    ["Ground", "1st", "2nd"].forEach(function(fl) {
-      if (inBlk.some(function(s) { return s.floor === fl; })) floors.push(fl);
-    });
-    document.getElementById("floorRow").innerHTML = floors.map(function(fl) {
-      var lbl = fl === "ALL" ? "ሁሉም ፎቅ" : fl;
-      return '<button class="fl-btn ' + (fl === APP.floor ? 'active' : '') + '" onclick="selectFloor(\'' + fl + '\')">' + lbl + '</button>';
-    }).join("");
-
-    selectFloor("ALL");
+    saveRoomPref();
+    updateRoomBadge();
   }
 
-  function selectFloor(fl) {
-    APP.floor = fl;
-    document.querySelectorAll(".fl-btn").forEach(function(b) {
-      var lbl = fl === "ALL" ? "ሁሉም ፎቅ" : fl;
-      b.classList.toggle("active", b.textContent === lbl);
+  function onRoomInputChanged() {
+    var b = document.getElementById("curBlock").value.trim().toUpperCase();
+    document.querySelectorAll(".bq-chip").forEach(function(el) {
+      el.classList.toggle("active", el.textContent === b);
     });
-
-    var inScope = APP.roster.filter(function(s) {
-      return s.gender === APP.gender && s.block === APP.block && (fl === "ALL" || s.floor === fl);
-    });
-
-    var dormMap = {};
-    inScope.forEach(function(s) {
-      if (!dormMap[s.dorm]) dormMap[s.dorm] = { total: 0, reg: 0 };
-      dormMap[s.dorm].total++;
-      if (s.status === "REGISTERED") dormMap[s.dorm].reg++;
-    });
-    var dorms = Object.keys(dormMap).sort(function(a, b) { return parseInt(a,10) - parseInt(b,10); });
-    if (dorms.indexOf(APP.dorm) === -1) APP.dorm = dorms[0] || "";
-
-    document.getElementById("dormCountLbl").textContent = dorms.length + " ዶርሞች";
-    document.getElementById("dormGrid").innerHTML = dorms.map(function(d) {
-      var info = dormMap[d];
-      var cls = "dorm-btn" + (info.reg > 0 ? " has-reg" : "") + (d === APP.dorm ? " active" : "");
-      return '<button class="' + cls + '" onclick="selectDorm(\'' + esc(d) + '\')">' +
-        '<div class="d-num">' + esc(d) + '</div><div class="d-sub">' + info.reg + '/' + info.total + '</div></button>';
-    }).join("");
-
-    renderDormStudents();
+    saveRoomPref();
+    updateRoomBadge();
   }
 
-  function selectDorm(d) {
-    APP.dorm = d;
-    document.getElementById("quickSearch").value = "";
-    document.querySelectorAll(".dorm-btn").forEach(function(b) {
-      b.classList.toggle("active", b.querySelector(".d-num").textContent === d);
-    });
-    renderDormStudents();
-  }
-
-  function renderDormStudents() {
-    var q = (document.getElementById("quickSearch").value || "").trim().toLowerCase();
-    var list;
-    if (q) {
-      list = APP.roster.filter(function(s) {
-        return s.gender === APP.gender && (
-          s.en.toLowerCase().indexOf(q) >= 0 || s.am.toLowerCase().indexOf(q) >= 0 ||
-          s.dorm.indexOf(q) >= 0 || s.block.toLowerCase().indexOf(q) >= 0
-        );
-      }).slice(0, 40);
-      document.getElementById("stuListTitle").textContent = "የፍለጋ ውጤት (" + list.length + ")";
-    } else {
-      list = APP.roster.filter(function(s) {
-        return s.gender === APP.gender && s.block === APP.block && s.dorm === APP.dorm;
-      });
-      document.getElementById("stuListTitle").textContent = APP.block + " • ዶርም " + APP.dorm + " (" + list.length + " ተማሪዎች)";
+  function onDormNumberTyped() {
+    var d = document.getElementById("curDorm").value.replace(/\D/g, "");
+    if (d.length === 3) {
+      if (d[0] === "0") document.getElementById("curFloor").value = "Ground";
+      else if (d[0] === "1") document.getElementById("curFloor").value = "1st";
+      else if (d[0] === "2") document.getElementById("curFloor").value = "2nd";
+      else if (d[0] === "3") document.getElementById("curFloor").value = "3rd";
     }
+    saveRoomPref();
+    updateRoomBadge();
+  }
 
-    var box = document.getElementById("studentList");
-    if (list.length === 0) {
-      box.innerHTML = '<div style="padding:18px;text-align:center;color:var(--ink-soft);font-size:13px">በዚህ ዶርም የተገኘ ተማሪ የለም።</div>';
+  function stepDorm(delta) {
+    var el = document.getElementById("curDorm");
+    var raw = el.value.replace(/\D/g, "");
+    var n = raw ? parseInt(raw, 10) : 0;
+    n = Math.max(1, n + delta);
+    el.value = ("000" + n).slice(-3);
+    onDormNumberTyped();
+    showToast("ወደ ዶርም " + el.value + " ተቀይሯል");
+  }
+
+  function saveRoomPref() {
+    try {
+      localStorage.setItem("REM_ROOM", JSON.stringify({
+        gender: APP.gender,
+        block: document.getElementById("curBlock").value.trim().toUpperCase(),
+        dorm: document.getElementById("curDorm").value.trim(),
+        floor: document.getElementById("curFloor").value
+      }));
+    } catch(e){}
+  }
+
+  function updateRoomBadge() {
+    var b = document.getElementById("curBlock").value.trim().toUpperCase();
+    var d = document.getElementById("curDorm").value.trim();
+    var f = document.getElementById("curFloor").value;
+    document.getElementById("roomLiveBadge").textContent = (b || "ብሎክ?") + " • " + (d ? ("ዶርም " + d) : "ዶርም?") + " (" + f + ")";
+  }
+
+  function onRosterSearch() {
+    var q = (document.getElementById("rosterSearch").value || "").trim().toLowerCase();
+    var box = document.getElementById("searchRes");
+    if (q.length < 2) { box.style.display = "none"; box.innerHTML = ""; return; }
+
+    var hits = APP.roster.filter(function(s) {
+      return (s.gender === APP.gender) && (
+        s.en.toLowerCase().indexOf(q) >= 0 || s.am.toLowerCase().indexOf(q) >= 0
+      );
+    }).slice(0, 12);
+
+    if (hits.length === 0) {
+      box.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:var(--ink-soft)">በዝርዝሩ ውስጥ አልተገኘም — ከታች ስሙን በቀጥታ ጽፈህ መዝግብ።</div>';
+      box.style.display = "block";
       return;
     }
 
-    box.innerHTML = list.map(function(s) {
-      var stTag = s.status === "REGISTERED"
-        ? '<span class="tag reg">✓ ተመዝግቧል (' + esc(s.remId) + ')</span>'
-        : (s.status === "ABSENT" ? '<span class="tag abs">🕒 አልነበረም</span>' : '<span class="tag">' + esc(s.stream) + '</span>');
-      var locTag = q ? '<span class="tag">' + esc(s.block) + ' / ' + esc(s.dorm) + '</span>' : '';
-      return '<div class="stu-row">' +
-        '<div class="stu-info" onclick="openRegModal(\'' + esc(s.rowId) + '\')">' +
-          '<div class="stu-am">' + esc(s.am) + '</div>' +
-          '<div class="stu-en">' + esc(s.en) + '</div>' +
-          '<div class="stu-tags">' + stTag + locTag + '</div>' +
-        '</div>' +
-        '<div class="stu-acts">' +
-          (s.status !== "REGISTERED"
-            ? '<button class="btn-sm btn-abs" onclick="toggleAbsent(\'' + esc(s.rowId) + '\',\'' + s.status + '\')">🕒</button>' +
-              '<button class="btn-sm btn-reg" onclick="openRegModal(\'' + esc(s.rowId) + '\')">መዝግብ</button>'
-            : '<button class="btn-sm btn-abs" onclick="reopenQr(\'' + esc(s.am) + '\',\'' + esc(s.remId) + '\')">QR</button>') +
-        '</div></div>';
+    box.innerHTML = hits.map(function(s) {
+      var isDone = (s.status === "REGISTERED");
+      return '<div class="sr-item" onclick="pickRosterStudent(\'' + esc(s.rowId) + '\')">' +
+        '<div><div class="sr-am">' + esc(s.am) + '</div>' +
+        '<div class="sr-sub">' + esc(s.en) + ' • ' + esc(s.stream) + '</div></div>' +
+        '<span class="sr-tag ' + (isDone ? 'done' : '') + '">' + (isDone ? ('✓ ' + esc(s.remId)) : 'ምረጥ') + '</span></div>';
     }).join("");
+    box.style.display = "block";
   }
 
-  function openRegModal(rowId) {
+  function pickRosterStudent(rowId) {
     var st = APP.roster.find(function(x) { return x.rowId === rowId; });
     if (!st) return;
-    APP.activeStudent = st;
-    document.getElementById("walkInFields").style.display = "none";
-    document.getElementById("mTitle").textContent = "አባል መዝግብ (ወደ Master_Remedial)";
-    document.getElementById("mMeta").textContent = st.block + " • ዶርም " + st.dorm + " • " + st.stream + " (" + st.en + ")";
+    document.getElementById("searchRes").style.display = "none";
+    document.getElementById("rosterSearch").value = "";
+    if (st.status === "REGISTERED") {
+      showToast("ይህ ተማሪ ቀድሞውኑ ተመዝግቧል (" + st.remId + ")!");
+      return;
+    }
+    APP.matchedRoster = st;
     document.getElementById("fNameAm").value = st.am;
-    document.getElementById("fPhone").value = "";
-    document.getElementById("fDiocese").value = "";
-    setLang("አማርኛ");
-    setSS("አልተማርኩም");
-    document.getElementById("priesthoodWrap").style.display = (st.gender === "ወንድ") ? "block" : "none";
-    setPriesthood(st.gender === "ወንድ" ? "የለም" : "-");
+    setStream(st.stream === "Social Science" ? "Social Science" : "Natural Science");
     checkAmharicWarning();
-    document.getElementById("regBackdrop").classList.add("open");
-    setTimeout(function() { document.getElementById("fPhone").focus(); }, 180);
+    document.getElementById("matchedTxt").textContent = "✓ ከዝርዝር ተመርጧል፦ " + st.en + " (አሁን ባለህበት ዶርም ይመዘገባል)";
+    document.getElementById("matchedPill").style.display = "flex";
+    document.getElementById("fPhone").focus();
   }
 
-  function openWalkInModal() {
-    APP.activeStudent = null;
-    document.getElementById("walkInFields").style.display = "block";
-    document.getElementById("mTitle").textContent = "+ አዲስ / ዶርም የቀየረ ተማሪ";
-    document.getElementById("mMeta").textContent = "በዝርዝሩ ውስጥ ያልነበረ ሬሜዲያል አባል (" + APP.gender + ")";
+  function clearMatchedRoster() {
+    APP.matchedRoster = null;
+    document.getElementById("matchedPill").style.display = "none";
     document.getElementById("fNameAm").value = "";
-    document.getElementById("fPhone").value = "";
-    document.getElementById("fBlock").value = APP.block || "";
-    document.getElementById("fDorm").value = APP.dorm || "";
-    document.getElementById("fDiocese").value = "";
-    setLang("አማርኛ");
-    setSS("አልተማርኩም");
-    setStream("Natural Science");
-    document.getElementById("priesthoodWrap").style.display = (APP.gender === "ወንድ") ? "block" : "none";
-    setPriesthood(APP.gender === "ወንድ" ? "የለም" : "-");
     checkAmharicWarning();
-    document.getElementById("regBackdrop").classList.add("open");
   }
 
   function setLang(v) {
@@ -728,7 +723,6 @@
     document.getElementById("prDeacBtn").classList.toggle("active", v.indexOf("ዲቁና") >= 0);
     document.getElementById("prPrstBtn").classList.toggle("active", v.indexOf("ቅስና") >= 0);
   }
-
   function checkAmharicWarning() {
     var v = document.getElementById("fNameAm").value;
     document.getElementById("amWarn").style.display = /[A-Za-z]/.test(v) ? "block" : "none";
@@ -740,39 +734,40 @@
   }
 
   function submitRegistration() {
+    var blk = document.getElementById("curBlock").value.trim().toUpperCase();
+    var drm = document.getElementById("curDorm").value.trim();
+    var flr = document.getElementById("curFloor").value;
+    if (!blk || !drm) { showToast("መጀመሪያ ከላይ አሁን የቆምክበትን ብሎክ እና ዶርም ቁጥር አስገባ!"); return; }
+
     var nameAm = document.getElementById("fNameAm").value.trim();
     if (/[A-Za-z]/.test(nameAm)) nameAm = quickLatinToAmharic(nameAm);
     var phone = document.getElementById("fPhone").value.replace(/\D/g, "");
     var diocese = document.getElementById("fDiocese").value.trim() || "አልተጠቀሰም";
 
-    if (!nameAm || nameAm.length < 3) { showToast("እባክዎ ሙሉ ስም (በአማርኛ) ያስገቡ።"); return; }
+    if (!nameAm || nameAm.length < 3) { showToast("እባክዎ የተማሪውን ሙሉ ስም (በአማርኛ) ያስገቡ።"); return; }
     if (!/^(?:0|251)?[79]\d{8}$/.test(phone)) { showToast("ትክክለኛ 10 አሃዝ ስልክ (09.../07...) ያስገቡ።"); return; }
-
-    var st = APP.activeStudent;
-    var blk = st ? st.block : document.getElementById("fBlock").value.trim().toUpperCase();
-    var drm = st ? st.dorm : document.getElementById("fDorm").value.trim();
-    var flr = st ? st.floor : (drm.length >= 3 && drm[0] === "1" ? "1st" : (drm.length >= 3 && drm[0] === "2" ? "2nd" : "Ground"));
-    if (!blk || !drm) { showToast("ብሎክ እና ዶርም ቁጥር ያስገቡ።"); return; }
 
     var btn = document.getElementById("submitRegBtn");
     btn.disabled = true; btn.textContent = "በመመዝገብ ላይ...";
 
+    var mr = APP.matchedRoster;
     var payload = {
       pin: APP.pin,
       regBy: APP.regName,
-      rowId: st ? st.rowId : "",
+      rowId: mr ? mr.rowId : "",
       nameAm: nameAm,
-      nameEn: st ? st.en : "",
-      gender: st ? st.gender : APP.gender,
+      nameEn: mr ? mr.en : "",
+      gender: APP.gender,
       phone: phone,
       lang: APP.formLang,
-      stream: st ? st.stream : APP.formStream,
+      stream: APP.formStream,
       block: blk,
       floor: flr,
       dorm: drm,
       sundaySchool: APP.formSS,
       diocese: diocese,
-      priesthood: ((st ? st.gender : APP.gender) === "ወንድ") ? APP.formPriesthood : "-"
+      priesthood: (APP.gender === "ወንድ") ? APP.formPriesthood : "-",
+      notes: (mr && (mr.oldBlock !== blk || mr.oldDorm !== drm)) ? ("የድሮ ምደባ: " + mr.oldBlock + "/" + mr.oldDorm) : ""
     };
 
     callBackend("register", payload, function(res) {
@@ -782,16 +777,17 @@
         return;
       }
 
-      if (st) { st.status = "REGISTERED"; st.remId = res.remId; st.am = res.nameAm; }
+      if (mr) { mr.status = "REGISTERED"; mr.remId = res.remId; mr.am = res.nameAm; }
       if (res.stats) APP.stats = res.stats;
       APP.sessionCount++;
+      APP.recent.unshift({ nameAm: res.nameAm, remId: res.remId, loc: res.block + "/" + res.dorm, phone: res.phone });
       updateStatsUI();
-      selectFloor(APP.floor);
-      closeModals();
+      renderRecent();
+      resetStudentFieldsOnly();
 
       // Open Instant Bot QR Modal
       document.getElementById("qrNameAm").textContent = res.nameAm;
-      document.getElementById("qrRemId").textContent = res.remId + " • " + res.phone;
+      document.getElementById("qrRemId").textContent = res.remId + " • " + res.block + " / ዶርም " + res.dorm;
       var link = res.botStartLink || APP.botStartLink;
       document.getElementById("qrBotImg").src = "https://quickchart.io/qr?size=320&margin=1&text=" + encodeURIComponent(link);
       var repTxt = (res.blockRep && res.blockRep.found)
@@ -805,6 +801,30 @@
     });
   }
 
+  function resetStudentFieldsOnly() {
+    APP.matchedRoster = null;
+    document.getElementById("matchedPill").style.display = "none";
+    document.getElementById("rosterSearch").value = "";
+    document.getElementById("fNameAm").value = "";
+    document.getElementById("fPhone").value = "";
+    document.getElementById("fDiocese").value = "";
+    setLang("አማርኛ");
+    setSS("አልተማርኩም");
+    setPriesthood(APP.gender === "ወንድ" ? "የለም" : "-");
+    checkAmharicWarning();
+  }
+
+  function renderRecent() {
+    if (APP.recent.length === 0) return;
+    document.getElementById("recentWrap").style.display = "block";
+    document.getElementById("recentCnt").textContent = APP.recent.length + " አባላት";
+    document.getElementById("recentList").innerHTML = APP.recent.slice(0, 15).map(function(x) {
+      return '<div class="rec-row"><div><b>' + esc(x.nameAm) + '</b><div style="font-size:11px;color:var(--ink-soft)">' +
+        esc(x.remId) + ' • ' + esc(x.loc) + ' • ' + esc(x.phone) + '</div></div>' +
+        '<button type="button" class="qr-mini" onclick="reopenQr(\'' + esc(x.nameAm) + '\',\'' + esc(x.remId) + '\')">QR</button></div>';
+    }).join("");
+  }
+
   function reopenQr(nameAm, remId) {
     document.getElementById("qrNameAm").textContent = nameAm;
     document.getElementById("qrRemId").textContent = remId;
@@ -813,27 +833,17 @@
     document.getElementById("qrBackdrop").classList.add("open");
   }
 
-  function toggleAbsent(rowId, curStatus) {
-    var next = (curStatus === "ABSENT") ? "PENDING" : "ABSENT";
-    var st = APP.roster.find(function(x) { return x.rowId === rowId; });
-    if (st) st.status = next;
-    renderDormStudents();
-    callBackend("markStatus", { pin: APP.pin, rowId: rowId, status: next }, function() {
-      showToast(next === "ABSENT" ? "🕒 አልነበረም ተብሎ ተመዝግቧል" : "ወደ ዝግጁ ተመልሷል");
-    });
-  }
-
   function copyBotLink() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(APP.botStartLink).then(function() { showToast("የቦቱ ሊንክ ኮፒ ተደርጓል!"); });
     }
   }
 
-  function closeModals() {
-    document.querySelectorAll(".backdrop").forEach(function(b) { b.classList.remove("open"); });
+  function closeQrModal() {
+    document.getElementById("qrBackdrop").classList.remove("open");
+    document.getElementById("rosterSearch").focus();
   }
 
-  // Auto-restore saved registrar session
   (function init() {
     try {
       var saved = JSON.parse(localStorage.getItem("REM_AUTH") || "null");
