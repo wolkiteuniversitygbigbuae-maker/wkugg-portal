@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ — ፈጣን የሬሜዲያል ምዝገባ</title>
+<title>ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ — ፈጣን የሬሜዲያል ምዝገባ (Offline-Ready)</title>
 <style>
   :root {
     --bg: #F6F4EE;
@@ -52,8 +52,13 @@
     padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     border-bottom: 2px solid var(--gold-light);
   }
-  .tb-title { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .tb-title { font-size: 13.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
   .tb-sub { font-size: 11px; color: var(--gold-light); }
+  .net-dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+    background: #22C55E; box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
+  }
+  .net-dot.offline { background: #F59E0B; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
   .tb-actions { display: flex; gap: 7px; }
   .tb-btn {
     border: 1px solid rgba(228, 195, 106, 0.45); background: rgba(255, 255, 255, 0.08);
@@ -62,6 +67,25 @@
   }
 
   .container { max-width: 640px; margin: 0 auto; padding: 12px 14px 0; }
+
+  /* OFFLINE / SYNC BANNER */
+  .sync-bar {
+    display: none; border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
+    border: 1.5px solid #F59E0B; background: #FFFBEB; color: #78350F;
+  }
+  .sync-bar.ready { border-color: var(--green); background: var(--green-soft); color: #065F46; }
+  .sync-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sync-txt { font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .sync-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+  .sync-btns { display: flex; gap: 6px; margin-top: 9px; }
+  .sync-btn {
+    flex: 1; padding: 8px 10px; border-radius: 10px; border: 0;
+    background: var(--green); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .sync-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .sync-btn.sec {
+    flex: 0.7; background: rgba(11, 29, 58, 0.09); color: var(--navy);
+  }
 
   /* STATS STRIP */
   .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
@@ -141,6 +165,7 @@
     background: var(--gold-tint); color: var(--navy); flex-shrink: 0;
   }
   .sr-tag.done { background: var(--green-soft); color: var(--green); }
+  .sr-tag.queued { background: var(--amber-soft); color: var(--amber); }
 
   .matched-pill {
     display: none; align-items: center; justify-content: space-between; gap: 8px;
@@ -223,7 +248,7 @@
     cursor: pointer; margin-top: 8px;
   }
 
-  /* RECENT IN THIS SESSION */
+  /* RECENT & QUEUE LISTS */
   .recent-wrap { margin-top: 14px; }
   .sec-lbl {
     font-size: 11.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px;
@@ -240,6 +265,10 @@
   .qr-mini {
     border: 1px solid var(--line); background: var(--bg); color: var(--navy);
     font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 9px; cursor: pointer;
+  }
+  .q-badge {
+    display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px;
+    border-radius: 99px; background: var(--amber-soft); color: var(--amber); margin-left: 5px;
   }
 
   /* MODALS / SHEETS */
@@ -272,7 +301,7 @@
   <div class="login-card">
     <span class="login-badge">☧ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</span>
     <div class="login-title">ፈጣን የ2019 ሬሜዲያል በየዶርም መመዝገቢያ</div>
-    <div class="login-sub">የገባህበትን ብሎክና ዶርም አንድ ጊዜ ቆልፈህ፣ ተማሪዎችን ባሉበት ትክክለኛ ዶርም ወደ Master_Remedial በፍጥነት መዝግብ።</div>
+    <div class="login-sub">ኔትወርክ ባለበትም ሆነ በሌለበት (Offline) በየዶርሙ መዝግብ — ኔትወርክ ሲመጣ መረጃው በራሱ ወደ Master_Remedial ይገባል።</div>
 
     <label class="lbl">የመዝጋቢው ሙሉ ስም</label>
     <input id="regNameInp" class="inp" placeholder="ለምሳሌ፦ ዳግም ሲሳይ">
@@ -289,7 +318,7 @@
 <div id="mainApp" style="display:none">
   <header class="topbar">
     <div>
-      <div class="tb-title">☧ ፈጣን በየዶርም ምዝገባ</div>
+      <div class="tb-title"><span id="netDot" class="net-dot"></span> ☧ ፈጣን በየዶርም ምዝገባ</div>
       <div class="tb-sub" id="tbRegName">መዝጋቢ</div>
     </div>
     <div class="tb-actions">
@@ -299,6 +328,20 @@
   </header>
 
   <main class="container">
+    <!-- OFFLINE QUEUE & AUTO-SYNC BANNER -->
+    <div id="syncBar" class="sync-bar">
+      <div class="sync-top">
+        <div>
+          <div class="sync-txt" id="syncTitle">📡 ኦፍላይን ሁነታ</div>
+          <div class="sync-sub" id="syncSub">ኔትወርክ ሲመለስ መረጃዎቹ በራሳቸው ይላካሉ።</div>
+        </div>
+      </div>
+      <div class="sync-btns" id="syncBtnRow">
+        <button id="syncNowBtn" type="button" class="sync-btn" onclick="syncOfflineQueue(true)">☁️ አሁን ላክ (Sync)</button>
+        <button type="button" class="sync-btn sec" onclick="openQueueModal()">📋 ዝርዝር</button>
+      </div>
+    </div>
+
     <!-- Live Stats -->
     <div class="stats-bar">
       <div class="stat-box">
@@ -306,16 +349,16 @@
         <div class="stat-lbl">ዛሬ አንተ</div>
       </div>
       <div class="stat-box">
+        <div class="stat-num" id="stQueued" style="color:var(--amber)">0</div>
+        <div class="stat-lbl">ያልተላኩ</div>
+      </div>
+      <div class="stat-box">
         <div class="stat-num" id="stTotal">0</div>
         <div class="stat-lbl">ጠቅላላ ግቢ</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num" id="stMale">0</div>
-        <div class="stat-lbl">ወንዶች</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="stFemale">0</div>
-        <div class="stat-lbl">ሴቶች</div>
+        <div class="stat-num" id="stMF" style="font-size:13.5px;padding-top:3px">0 / 0</div>
+        <div class="stat-lbl">ወንድ / ሴት</div>
       </div>
     </div>
 
@@ -366,7 +409,7 @@
       </div>
 
       <div class="search-box">
-        <input id="rosterSearch" class="inp" placeholder="🔍 ከ1,566 ዝርዝር በስም ፈልግ (አማራጭ — ስምና ዘርፍ ራሱ ይሞላል)" oninput="onRosterSearch()">
+        <input id="rosterSearch" class="inp" placeholder="🔍 ከ1,566 ዝርዝር በስም ፈልግ (ኦፍላይንም ይሠራል)" oninput="onRosterSearch()">
         <div id="searchRes" class="search-res"></div>
       </div>
 
@@ -448,18 +491,31 @@
   </div>
 </div>
 
-<!-- 4. INSTANT 0-SECOND BOT QR CODE HANDOFF MODAL -->
+<!-- 4. OFFLINE QUEUE INSPECTOR & BACKUP SHEET -->
+<div id="queueBackdrop" class="backdrop" onclick="if(event.target===this)closeQueueModal()">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:4px">📦 ኦፍላይን የተቀመጡ (ያልተላኩ) መረጃዎች</div>
+    <div style="font-size:11.5px;color:var(--ink-soft);margin-bottom:10px">ኔትወርክ ሲመለስ በራሳቸው ይላካሉ፤ ወይም ከታች «አሁን ላክ» ይጫኑ።</div>
+    <div id="queueListBox" class="recent-card" style="max-height:46vh;overflow-y:auto"></div>
+    <button type="button" class="btn-primary" style="background:var(--green);color:#fff" onclick="syncOfflineQueue(true)">☁️ ሁሉንም አሁን ላክ (Sync)</button>
+    <button type="button" class="btn-outline" onclick="copyQueueBackup()">📋 የመጠባበቂያ ዝርዝር ኮፒ አድርግ (Backup)</button>
+    <button type="button" class="btn-outline" onclick="closeQueueModal()">ዝጋ</button>
+  </div>
+</div>
+
+<!-- 5. INSTANT 0-SECOND BOT QR CODE HANDOFF MODAL -->
 <div id="qrBackdrop" class="backdrop" onclick="if(event.target===this)closeQrModal()">
   <div class="sheet" style="text-align:center">
     <div class="handle"></div>
-    <div style="font-size:13px;font-weight:800;color:var(--green);margin-bottom:4px">✅ በMaster_Remedial ላይ ተመዝግቧል!</div>
+    <div style="font-size:13px;font-weight:800;color:var(--green);margin-bottom:4px" id="qrStatusLbl">✅ በMaster_Remedial ላይ ተመዝግቧል!</div>
     <div style="font-size:18px;font-weight:800;color:var(--navy)" id="qrNameAm"></div>
     <div style="font-size:12.5px;color:var(--gold);font-weight:800;margin:3px 0 12px" id="qrRemId"></div>
 
     <div style="background:#fff;padding:12px;border-radius:18px;display:inline-block;border:2.5px solid var(--gold);box-shadow:0 12px 26px rgba(11,25,44,0.12)">
       <img id="qrBotImg" style="width:215px;height:215px;display:block" alt="Bot QR">
     </div>
-    <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-top:10px">
+    <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-top:10px" id="qrMainHint">
       ተማሪው ይህን QR Scan አድርጎ <b>@WKUGG_19_Bot</b> ይጀምር!
     </div>
     <div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px" id="qrRepHint"></div>
@@ -473,7 +529,9 @@
   var STANDALONE_API_URL = "https://script.google.com/macros/s/AKfycbzcB84pn8jd3mFZgVLNLRVPqbH-xVIYMMj8hvEacUtEhcDJ0Wtfnpoy06XGJhf8VOAL/exec";
   var IS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
   var ROSTER_CACHE_KEY = "REM_ROSTER_CACHE_V2";
-  var ROSTER_TTL_MS = 12 * 3600 * 1000; // 12 ሰዓት ስልኩ ላይ ተቀምጦ 0-ሰከንድ እንዲከፈት
+  var OFFLINE_QUEUE_KEY = "REM_OFFLINE_QUEUE_V1";
+  var ROSTER_TTL_MS = 12 * 3600 * 1000;
+  var REQUEST_TIMEOUT_MS = 9000;
 
   var MALE_BLOCKS = ["B-201","B-202","B-203","B-204","B-205","B-206","B-207","B-208","B-215"];
   var FEMALE_BLOCKS = ["B-224","B-225","B-226","B-227","B-228","B-229","B-230","B-231","B-232","B-233","B-234","B-235","B-236","B-237"];
@@ -506,6 +564,7 @@
     roster: [], stats: { total: 0, male: 0, female: 0 }, dioceses: DEFAULT_DIOCESES.slice(),
     gender: "ወንድ",
     sessionCount: 0, recent: [],
+    offlineQueue: [], isSyncing: false,
     matchedRoster: null,
     formLang: "አማርኛ", formSS: "አልተማርኩም", formStream: "Natural Science", formPriesthood: "የለም",
     formDiocese: ""
@@ -514,20 +573,80 @@
   function showToast(msg) {
     var t = document.getElementById("toast");
     t.textContent = msg; t.style.display = "block";
-    setTimeout(function() { t.style.display = "none"; }, 2800);
+    setTimeout(function() { t.style.display = "none"; }, 3000);
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
+  function normPhone9(p) {
+    var d = String(p || "").replace(/\D/g, "");
+    return d.length >= 9 ? d.slice(-9) : d;
+  }
 
-  /* ⚡ 0-SECOND QR PRELOADER (1 ጊዜ ብቻ አውርዶ ለሁሉም ተማሪ በቅጽበት ያሳያል!) */
+  /* OFFLINE QUEUE PERSISTENCE */
+  function loadOfflineQueue() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
+      APP.offlineQueue = Array.isArray(arr) ? arr : [];
+    } catch(e) { APP.offlineQueue = []; }
+  }
+  function saveOfflineQueue() {
+    try { localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(APP.offlineQueue)); } catch(e){}
+    updateSyncBanner();
+    updateStatsUI();
+  }
+
+  function updateSyncBanner() {
+    var online = navigator.onLine;
+    var dot = document.getElementById("netDot");
+    if (dot) dot.classList.toggle("offline", !online);
+
+    var bar = document.getElementById("syncBar");
+    if (!bar) return;
+    var qLen = APP.offlineQueue.length;
+    var titleEl = document.getElementById("syncTitle");
+    var subEl = document.getElementById("syncSub");
+    var btnRow = document.getElementById("syncBtnRow");
+    var syncBtn = document.getElementById("syncNowBtn");
+
+    if (!online && qLen === 0) {
+      bar.className = "sync-bar";
+      bar.style.display = "block";
+      titleEl.textContent = "📡 ኦፍላይን ሁነታ — ምዝገባህን ያለ ኔትወርክ ቀጥል";
+      subEl.textContent = "የምትመዘግባቸው ሁሉ ስልክህ ላይ ተቀምጠው ኔትወርክ ሲመጣ ወደ ሺት ይላካሉ።";
+      btnRow.style.display = "none";
+    } else if (!online && qLen > 0) {
+      bar.className = "sync-bar";
+      bar.style.display = "block";
+      titleEl.textContent = "📦 ኦፍላይን — " + qLen + " ያልተላኩ መረጃዎች ተቀምጠዋል";
+      subEl.textContent = "ኔትወርክ ወዳለበት ቦታ ስትወጣ በራሳቸው ወደ Master_Remedial ይላካሉ።";
+      btnRow.style.display = "flex";
+      syncBtn.disabled = true;
+      syncBtn.textContent = "📡 ኔትወርክ በመጠበቅ ላይ...";
+    } else if (online && qLen > 0) {
+      bar.className = "sync-bar ready";
+      bar.style.display = "block";
+      titleEl.textContent = APP.isSyncing
+        ? ("☁️ በመላክ ላይ... (" + qLen + " ቀሪ)")
+        : ("☁️ ኔትወርክ አለ — " + qLen + " ኦፍላይን የተቀመጡ መረጃዎች አሉ");
+      subEl.textContent = APP.isSyncing
+        ? "እባክዎ ገጹን ሳይዘጉ ጥቂት ሰከንድ ይጠብቁ..."
+        : "ወደ Master_Remedial ለማስገባት «አሁን ላክ» ይጫኑ (በራሱም ይሞክራል)።";
+      btnRow.style.display = "flex";
+      syncBtn.disabled = APP.isSyncing;
+      syncBtn.textContent = APP.isSyncing ? "⏳ በመላክ ላይ..." : ("☁️ " + qLen + "ቱን አሁን ላክ (Sync)");
+    } else {
+      bar.style.display = "none";
+    }
+  }
+
+  /* 0-SECOND QR PRELOADER */
   function preloadBotQr(link) {
     var target = link || APP.botStartLink;
     if (!target || APP.qrLoadedFor === target) return;
     APP.qrLoadedFor = target;
     var remoteUrl = "https://quickchart.io/qr?size=320&margin=1&text=" + encodeURIComponent(target);
     var imgEl = document.getElementById("qrBotImg");
-    imgEl.src = remoteUrl;
     try {
       var saved = JSON.parse(localStorage.getItem("REM_QR_CACHE") || "null");
       if (saved && saved.link === target && saved.dataUrl) {
@@ -536,6 +655,8 @@
         return;
       }
     } catch(e){}
+    imgEl.src = remoteUrl;
+    if (!navigator.onLine) return;
     fetch(remoteUrl).then(function(r) { return r.blob(); }).then(function(blob) {
       var reader = new FileReader();
       reader.onloadend = function() {
@@ -549,12 +670,12 @@
     }).catch(function(){});
   }
 
-  /* ⚡ LOCAL ROSTER CACHE HELPERS */
-  function loadCachedRoster() {
+  /* LOCAL ROSTER CACHE HELPERS */
+  function loadCachedRoster(ignoreExpiry) {
     try {
       var raw = JSON.parse(localStorage.getItem(ROSTER_CACHE_KEY) || "null");
-      if (raw && raw.ts && (Date.now() - raw.ts) < ROSTER_TTL_MS && Array.isArray(raw.rows) && raw.rows.length > 0) {
-        return raw.rows;
+      if (raw && Array.isArray(raw.rows) && raw.rows.length > 0) {
+        if (ignoreExpiry || (raw.ts && (Date.now() - raw.ts) < ROSTER_TTL_MS)) return raw.rows;
       }
     } catch(e){}
     return null;
@@ -577,24 +698,41 @@
     });
   }
 
-  function callBackend(action, payload, onOk, onErr) {
+  function callBackend(action, payload, onOk, onErr, timeoutMs) {
     if (IS_GAS) {
       var runner = google.script.run.withSuccessHandler(onOk).withFailureHandler(function(e) {
-        if (onErr) onErr(e && e.message ? e.message : "የኢንተርኔት ስህተት");
+        if (onErr) onErr(e && e.message ? e.message : "የኢንተርኔት ስህተት", true);
       });
       if (action === "bootstrap") runner.apiRemBootstrap(payload.pin, payload.regName, Boolean(payload.skipRoster));
       else if (action === "register") runner.apiRemRegister(payload);
-    } else {
-      var body = Object.assign({ remedialAction: action }, payload);
-      fetch(STANDALONE_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(body)
-      })
-      .then(function(r) { return r.json(); })
-      .then(onOk)
-      .catch(function() { if (onErr) onErr("ኢንተርኔት አልተገኘም ወይም ሰርቨሩ አልመለሰም።"); });
+      return;
     }
+
+    if (!navigator.onLine) {
+      if (onErr) onErr("ኢንተርኔት የለም።", true);
+      return;
+    }
+
+    var body = Object.assign({ remedialAction: action }, payload);
+    var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = controller ? setTimeout(function() { controller.abort(); }, timeoutMs || REQUEST_TIMEOUT_MS) : null;
+
+    fetch(STANDALONE_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body),
+      signal: controller ? controller.signal : undefined
+    })
+    .then(function(r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP_" + r.status);
+      return r.json();
+    })
+    .then(onOk)
+    .catch(function() {
+      if (timer) clearTimeout(timer);
+      if (onErr) onErr("ኢንተርኔት አልተገኘም ወይም ሰርቨሩ ዘገየ።", true);
+    });
   }
 
   function quickLatinToAmharic(str) {
@@ -631,6 +769,22 @@
     }).join(" ");
   }
 
+  function tryOfflineLoginFallback(name, pin) {
+    try {
+      var saved = JSON.parse(localStorage.getItem("REM_AUTH") || "null");
+      if (saved && saved.pin && saved.pin.toUpperCase() === pin.toUpperCase()) {
+        APP.pin = saved.pin;
+        APP.regName = name || saved.regName;
+        var cachedRows = loadCachedRoster(true);
+        if (cachedRows) APP.roster = mapRosterRows(cachedRows);
+        hydrateApp({ ok: true, rosterSkipped: true, stats: APP.stats });
+        showToast("📡 ኦፍላይን ገብተሃል — ኔትወርክ ሲመጣ በራሱ ይላካል!");
+        return true;
+      }
+    } catch(e){}
+    return false;
+  }
+
   function doLogin() {
     var name = document.getElementById("regNameInp").value.trim();
     var pin = document.getElementById("pinInp").value.trim();
@@ -639,11 +793,16 @@
     if (!name || name.length < 2) { err.textContent = "እባክዎ የመዝጋቢውን ስም ይጻፉ።"; return; }
     if (!pin) { err.textContent = "እባክዎ PIN ያስገቡ።"; return; }
 
+    if (!navigator.onLine) {
+      if (tryOfflineLoginFallback(name, pin)) return;
+      err.textContent = "ለመጀመሪያ ጊዜ ለመግባት አንድ ጊዜ ኔትወርክ ያስፈልጋል፤ ከገባህ በኋላ ኦፍላይን ይሠራል።";
+      return;
+    }
+
     var btn = document.getElementById("loginBtn");
     btn.disabled = true; btn.textContent = "በመግባት ላይ...";
 
-    // ⚡ ስልኩ ላይ የተቀመጠ ዝርዝር ካለ skipRoster:true ብሎ በ1 ሰከንድ ይገባል!
-    var cachedRows = loadCachedRoster();
+    var cachedRows = loadCachedRoster(false);
     var hasLocalRoster = Boolean(cachedRows);
 
     callBackend("bootstrap", { pin: pin, regName: name, skipRoster: hasLocalRoster }, function(res) {
@@ -658,10 +817,11 @@
         APP.roster = mapRosterRows(cachedRows);
       }
       hydrateApp(res);
+      if (APP.offlineQueue.length > 0) syncOfflineQueue(false);
     }, function(eMsg) {
       btn.disabled = false; btn.textContent = "ግባና ምዝገባ ጀምር";
-      err.textContent = eMsg;
-    });
+      if (!tryOfflineLoginFallback(name, pin)) err.textContent = eMsg;
+    }, 12000);
   }
 
   function hydrateApp(res) {
@@ -679,6 +839,7 @@
     document.getElementById("mainApp").style.display = "block";
     document.getElementById("tbRegName").textContent = "መዝጋቢ፦ " + APP.regName;
     updateStatsUI();
+    updateSyncBanner();
 
     try {
       var savedRoom = JSON.parse(localStorage.getItem("REM_ROOM") || "null");
@@ -695,6 +856,8 @@
   }
 
   function refreshData(fullRoster) {
+    if (!navigator.onLine) { showToast("📡 ኦፍላይን ነህ — ኔትወርክ ሲመጣ ይታደሳል።"); return; }
+    if (APP.offlineQueue.length > 0) syncOfflineQueue(true);
     showToast("በማደስ ላይ...");
     var skip = !fullRoster && APP.roster.length > 0;
     callBackend("bootstrap", { pin: APP.pin, regName: APP.regName, skipRoster: skip }, function(res) {
@@ -707,19 +870,22 @@
         updateStatsUI();
         showToast("ቆጣሪው ታድሷል!");
       }
-    }, function(m) { showToast(m); });
+    }, function(m) { showToast(m); }, 10000);
   }
 
   function logout() {
+    if (APP.offlineQueue.length > 0) {
+      if (!confirm("⚠️ " + APP.offlineQueue.length + " ገና ያልተላኩ ኦፍላይን መረጃዎች አሉ! ሳይጠፉ ስልኩ ላይ ይቆያሉ፤ እርግጠኛ ነህ መውጣት ትፈልጋለህ?")) return;
+    }
     try { localStorage.removeItem("REM_AUTH"); } catch(e){}
     location.reload();
   }
 
   function updateStatsUI() {
     document.getElementById("stSession").textContent = APP.sessionCount;
+    document.getElementById("stQueued").textContent = APP.offlineQueue.length;
     document.getElementById("stTotal").textContent = APP.stats.total || 0;
-    document.getElementById("stMale").textContent = APP.stats.male || 0;
-    document.getElementById("stFemale").textContent = APP.stats.female || 0;
+    document.getElementById("stMF").textContent = (APP.stats.male || 0) + " / " + (APP.stats.female || 0);
   }
 
   function selectGender(g) {
@@ -878,10 +1044,13 @@
 
     box.innerHTML = hits.map(function(s) {
       var isDone = (s.status === "REGISTERED");
+      var isQueued = (s.status === "QUEUED");
+      var tagCls = isDone ? "done" : (isQueued ? "queued" : "");
+      var tagTxt = isDone ? ("✓ " + esc(s.remId)) : (isQueued ? "📦 ኦፍላይን" : "ምረጥ");
       return '<div class="sr-item" onclick="pickRosterStudent(\'' + esc(s.rowId) + '\')">' +
         '<div><div class="sr-am">' + esc(s.am) + '</div>' +
         '<div class="sr-sub">' + esc(s.en) + ' • ' + esc(s.stream) + '</div></div>' +
-        '<span class="sr-tag ' + (isDone ? 'done' : '') + '">' + (isDone ? ('✓ ' + esc(s.remId)) : 'ምረጥ') + '</span></div>';
+        '<span class="sr-tag ' + tagCls + '">' + tagTxt + '</span></div>';
     }).join("");
     box.style.display = "block";
   }
@@ -893,6 +1062,10 @@
     document.getElementById("rosterSearch").value = "";
     if (st.status === "REGISTERED") {
       showToast("ይህ ተማሪ ቀድሞውኑ ተመዝግቧል (" + st.remId + ")!");
+      return;
+    }
+    if (st.status === "QUEUED") {
+      showToast("ይህ ተማሪ አስቀድሞ በኦፍላይን ተቀምጧል!");
       return;
     }
     APP.matchedRoster = st;
@@ -942,6 +1115,40 @@
     checkAmharicWarning();
   }
 
+  function enqueueOffline(payload, mr) {
+    var ph9 = normPhone9(payload.phone);
+    var item = {
+      qid: "Q_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      savedAt: new Date().toLocaleTimeString(),
+      payload: payload
+    };
+    APP.offlineQueue.push(item);
+    saveOfflineQueue();
+
+    if (mr) { mr.status = "QUEUED"; mr.am = payload.nameAm; mr.amLow = payload.nameAm.toLowerCase(); }
+    APP.sessionCount++;
+    APP.recent.unshift({
+      nameAm: payload.nameAm,
+      remId: "📦 ኦፍላይን (ያልተላከ)",
+      loc: payload.block + "/" + payload.dorm,
+      phone: "0" + ph9,
+      queued: true
+    });
+    updateStatsUI();
+    renderRecent();
+    resetStudentFieldsOnly();
+
+    document.getElementById("qrStatusLbl").style.color = "var(--amber)";
+    document.getElementById("qrStatusLbl").textContent = "📦 ኦፍላይን ተቀምጧል! (ኔትወርክ ሲመጣ በራሱ ወደ ሺት ይገባል)";
+    document.getElementById("qrNameAm").textContent = payload.nameAm;
+    document.getElementById("qrRemId").textContent = payload.block + " / ዶርም " + payload.dorm + " • 0" + ph9;
+    preloadBotQr(APP.botStartLink);
+    document.getElementById("qrMainHint").innerHTML = "መረጃው ስልክህ ላይ በደህንነት ተቀምጧል — ኔትወርክ ሲመጣ ወደ ሺት እንደገባ ተማሪው <b>@WKUGG_19_Bot</b> መጀመር ይችላል።";
+    document.getElementById("qrRepHint").textContent = "💡 አሁን ኔትወርክ ስለሌለ QR ማስቃኘት ካልተቻለ ቀጥታ ወደ ቀጣይ ተማሪ እለፍ (በኋላ በOutreach ባች ጥሪ ይደርሰዋል)።";
+    document.getElementById("qrBackdrop").classList.add("open");
+    showToast("📦 ኦፍላይን ተቀምጧል! (ያልተላኩ: " + APP.offlineQueue.length + ")");
+  }
+
   function submitRegistration() {
     var blk = document.getElementById("curBlock").value.trim().toUpperCase();
     var drm = document.getElementById("curDorm").value.trim();
@@ -956,8 +1163,12 @@
     if (!nameAm || nameAm.length < 3) { showToast("እባክዎ የተማሪውን ሙሉ ስም (በአማርኛ) ያስገቡ።"); return; }
     if (!/^(?:0|251)?[79]\d{8}$/.test(phone)) { showToast("ትክክለኛ 10 አሃዝ ስልክ (09.../07...) ያስገቡ።"); return; }
 
-    var btn = document.getElementById("submitRegBtn");
-    btn.disabled = true; btn.textContent = "በመመዝገብ ላይ...";
+    var ph9 = normPhone9(phone);
+    var dupQ = APP.offlineQueue.find(function(x) { return normPhone9(x.payload.phone) === ph9; });
+    if (dupQ) {
+      showToast("ይህ ስልክ ቁጥር (0" + ph9 + ") ቀድሞውኑ በኦፍላይን ዝርዝር ውስጥ በ " + dupQ.payload.nameAm + " ተቀምጧል!");
+      return;
+    }
 
     var mr = APP.matchedRoster;
     var payload = {
@@ -967,7 +1178,7 @@
       nameAm: nameAm,
       nameEn: mr ? mr.en : "",
       gender: APP.gender,
-      phone: phone,
+      phone: "0" + ph9,
       lang: APP.formLang,
       stream: APP.formStream,
       block: blk,
@@ -979,6 +1190,14 @@
       notes: (mr && (mr.oldBlock !== blk || mr.oldDorm !== drm)) ? ("የድሮ ምደባ: " + mr.oldBlock + "/" + mr.oldDorm) : ""
     };
 
+    if (!navigator.onLine) {
+      enqueueOffline(payload, mr);
+      return;
+    }
+
+    var btn = document.getElementById("submitRegBtn");
+    btn.disabled = true; btn.textContent = "በመመዝገብ ላይ...";
+
     callBackend("register", payload, function(res) {
       btn.disabled = false; btn.textContent = "✅ መዝግብና የቦት QR አውጣ";
       if (!res || !res.ok) {
@@ -989,24 +1208,131 @@
       if (mr) { mr.status = "REGISTERED"; mr.remId = res.remId; mr.am = res.nameAm; mr.amLow = res.nameAm.toLowerCase(); }
       if (res.stats) APP.stats = res.stats;
       APP.sessionCount++;
-      APP.recent.unshift({ nameAm: res.nameAm, remId: res.remId, loc: res.block + "/" + res.dorm, phone: res.phone });
+      APP.recent.unshift({ nameAm: res.nameAm, remId: res.remId, loc: res.block + "/" + res.dorm, phone: res.phone, queued: false });
       updateStatsUI();
       renderRecent();
       resetStudentFieldsOnly();
 
-      // ⚡ 0-Second Instant QR Modal (Image already preloaded!)
+      document.getElementById("qrStatusLbl").style.color = "var(--green)";
+      document.getElementById("qrStatusLbl").textContent = "✅ በMaster_Remedial ላይ ተመዝግቧል!";
       document.getElementById("qrNameAm").textContent = res.nameAm;
       document.getElementById("qrRemId").textContent = res.remId + " • " + res.block + " / ዶርም " + res.dorm;
       preloadBotQr(res.botStartLink || APP.botStartLink);
+      document.getElementById("qrMainHint").innerHTML = "ተማሪው ይህን QR Scan አድርጎ <b>@WKUGG_19_Bot</b> ይጀምር!";
       var repTxt = (res.blockRep && res.blockRep.found)
         ? ("ጊዜያዊ የብሎክ " + res.block + " አስተባባሪ፦ " + res.blockRep.name + " (ዶርም " + res.blockRep.dorm + ")")
         : ("ቦቱን ሲጀምር የእናት ግቢ ጉባኤ ሰላምታ፣ የዌልካም ጥሪ እና ዲጂታል መታወቂያው ወዲያው ይደርሰዋል።");
       document.getElementById("qrRepHint").textContent = repTxt;
       document.getElementById("qrBackdrop").classList.add("open");
-    }, function(errMsg) {
+    }, function(errMsg, isNetErr) {
       btn.disabled = false; btn.textContent = "✅ መዝግብና የቦት QR አውጣ";
-      showToast(errMsg);
-    });
+      if (isNetErr) {
+        enqueueOffline(payload, mr);
+      } else {
+        showToast(errMsg);
+      }
+    }, REQUEST_TIMEOUT_MS);
+  }
+
+  /* SEQUENTIAL AUTO-SYNC ENGINE */
+  function syncOfflineQueue(userTriggered) {
+    if (APP.isSyncing || APP.offlineQueue.length === 0) return;
+    if (!navigator.onLine) {
+      if (userTriggered) showToast("📡 ኔትወርክ ገና አልተገኘም — ኔትወርክ ሲመጣ ይላካል።");
+      return;
+    }
+
+    APP.isSyncing = true;
+    updateSyncBanner();
+    var sentOk = 0, skippedDup = 0;
+
+    function nextItem() {
+      if (APP.offlineQueue.length === 0 || !navigator.onLine) {
+        APP.isSyncing = false;
+        saveOfflineQueue();
+        if (document.getElementById("queueBackdrop").classList.contains("open")) renderQueueModal();
+        if (sentOk > 0 || skippedDup > 0) {
+          var summary = "✅ " + sentOk + " መረጃ ወደ Master_Remedial ገብቷል!" + (skippedDup > 0 ? (" (" + skippedDup + " ቀድሞ የተመዘገበ)") : "");
+          showToast(summary);
+        }
+        return;
+      }
+
+      var cur = APP.offlineQueue[0];
+      var p = Object.assign({}, cur.payload, { pin: APP.pin || cur.payload.pin });
+
+      callBackend("register", p, function(res) {
+        if (res && res.ok) {
+          APP.offlineQueue.shift();
+          sentOk++;
+          if (res.stats) APP.stats = res.stats;
+          var ph9 = normPhone9(p.phone);
+          APP.recent.forEach(function(r) {
+            if (r.queued && normPhone9(r.phone) === ph9) { r.queued = false; r.remId = res.remId; }
+          });
+          if (p.rowId) {
+            var st = APP.roster.find(function(x) { return x.rowId === p.rowId; });
+            if (st) { st.status = "REGISTERED"; st.remId = res.remId; }
+          }
+          saveOfflineQueue();
+          renderRecent();
+          if (document.getElementById("queueBackdrop").classList.contains("open")) renderQueueModal();
+          setTimeout(nextItem, 180);
+        } else if (res && res.duplicate) {
+          APP.offlineQueue.shift();
+          skippedDup++;
+          var ph9d = normPhone9(p.phone);
+          APP.recent.forEach(function(r) {
+            if (r.queued && normPhone9(r.phone) === ph9d) { r.queued = false; r.remId = res.existingId || "ቀድሞ የተመዘገበ"; }
+          });
+          saveOfflineQueue();
+          renderRecent();
+          if (document.getElementById("queueBackdrop").classList.contains("open")) renderQueueModal();
+          setTimeout(nextItem, 120);
+        } else {
+          APP.isSyncing = false;
+          updateSyncBanner();
+          showToast((res && res.msg) ? res.msg : "መላክ አልተሳካም — ቆይተህ ሞክር።");
+        }
+      }, function() {
+        APP.isSyncing = false;
+        updateSyncBanner();
+        if (userTriggered) showToast("📡 ኔትወርክ ተቋርጧል — ቀሪ " + APP.offlineQueue.length + " መረጃዎች በደህንነት ተቀምጠዋል።");
+      }, 15000);
+    }
+
+    nextItem();
+  }
+
+  function openQueueModal() {
+    renderQueueModal();
+    document.getElementById("queueBackdrop").classList.add("open");
+  }
+  function closeQueueModal() {
+    document.getElementById("queueBackdrop").classList.remove("open");
+  }
+  function renderQueueModal() {
+    var box = document.getElementById("queueListBox");
+    if (APP.offlineQueue.length === 0) {
+      box.innerHTML = '<div style="padding:16px;text-align:center;font-size:13px;color:var(--green);font-weight:800">✅ ሁሉም መረጃዎች ተልከዋል!</div>';
+      return;
+    }
+    box.innerHTML = APP.offlineQueue.map(function(x, idx) {
+      var p = x.payload;
+      return '<div class="rec-row"><div><b>' + (idx + 1) + '. ' + esc(p.nameAm) + '</b>' +
+        '<div style="font-size:11px;color:var(--ink-soft)">' + esc(p.block) + '/' + esc(p.dorm) + ' • ' + esc(p.phone) + ' • ' + esc(p.stream) + '</div></div>' +
+        '<span class="q-badge">ያልተላከ</span></div>';
+    }).join("");
+  }
+  function copyQueueBackup() {
+    if (APP.offlineQueue.length === 0) { showToast("ያልተላከ መረጃ የለም።"); return; }
+    var lines = APP.offlineQueue.map(function(x, i) {
+      var p = x.payload;
+      return (i + 1) + ". " + p.nameAm + " | " + p.gender + " | " + p.phone + " | " + p.block + "/" + p.dorm + " | " + p.stream + " | " + p.diocese;
+    }).join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(function() { showToast("📋 የ" + APP.offlineQueue.length + " ተማሪዎች ዝርዝር ኮፒ ተደርጓል!"); });
+    }
   }
 
   function resetStudentFieldsOnly() {
@@ -1027,17 +1353,22 @@
     document.getElementById("recentWrap").style.display = "block";
     document.getElementById("recentCnt").textContent = APP.recent.length + " አባላት";
     document.getElementById("recentList").innerHTML = APP.recent.slice(0, 15).map(function(x) {
-      return '<div class="rec-row"><div><b>' + esc(x.nameAm) + '</b><div style="font-size:11px;color:var(--ink-soft)">' +
+      var badge = x.queued ? '<span class="q-badge">📦 ኦፍላይን</span>' : '';
+      return '<div class="rec-row"><div><b>' + esc(x.nameAm) + '</b>' + badge +
+        '<div style="font-size:11px;color:var(--ink-soft)">' +
         esc(x.remId) + ' • ' + esc(x.loc) + ' • ' + esc(x.phone) + '</div></div>' +
         '<button type="button" class="qr-mini" onclick="reopenQr(\'' + esc(x.nameAm) + '\',\'' + esc(x.remId) + '\')">QR</button></div>';
     }).join("");
   }
 
   function reopenQr(nameAm, remId) {
+    document.getElementById("qrStatusLbl").style.color = "var(--green)";
+    document.getElementById("qrStatusLbl").textContent = "✅ የሬሜዲያል ቦት QR Code";
     document.getElementById("qrNameAm").textContent = nameAm;
     document.getElementById("qrRemId").textContent = remId;
     preloadBotQr(APP.botStartLink);
-    document.getElementById("qrRepHint").textContent = "ተማሪው Scan አድርጎ ቦቱን ሲጀምር ዲጂታል መታወቂያውና የዌልካም ጥሪው ይደርሰዋል።";
+    document.getElementById("qrMainHint").innerHTML = "ተማሪው ይህን QR Scan አድርጎ <b>@WKUGG_19_Bot</b> ይጀምር!";
+    document.getElementById("qrRepHint").textContent = "ቦቱን ሲጀምር ዲጂታል መታወቂያውና የዌልካም ጥሪው ይደርሰዋል።";
     document.getElementById("qrBackdrop").classList.add("open");
   }
 
@@ -1052,7 +1383,34 @@
     document.getElementById("rosterSearch").focus();
   }
 
+  /* AUTOMATIC NETWORK LISTENERS */
+  window.addEventListener("online", function() {
+    updateSyncBanner();
+    if (APP.pin && APP.offlineQueue.length > 0) {
+      showToast("🌐 ኔትወርክ ተመልሷል — " + APP.offlineQueue.length + " መረጃዎች በመላክ ላይ...");
+      syncOfflineQueue(false);
+    }
+  });
+  window.addEventListener("offline", function() {
+    updateSyncBanner();
+    showToast("📡 ኦፍላይን ሆነሃል — ምዝገባህን ቀጥል፣ ስልክህ ላይ ይቀመጣል!");
+  });
+
+  setInterval(function() {
+    if (navigator.onLine && APP.pin && APP.offlineQueue.length > 0 && !APP.isSyncing) {
+      syncOfflineQueue(false);
+    }
+  }, 30000);
+
+  /* DEDICATED REMEDIAL SERVICE WORKER (DOES NOT TOUCH MAIN PORTAL sw.js) */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./remedial-sw.js", { scope: "./remedial.hub.html" }).catch(function(){});
+    });
+  }
+
   (function init() {
+    loadOfflineQueue();
     preloadBotQr(APP.botStartLink);
     try {
       var saved = JSON.parse(localStorage.getItem("REM_AUTH") || "null");
