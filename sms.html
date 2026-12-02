@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ — ፈጣን የSMS መላኪያ</title>
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --ink: #0B192C;
+    --ink-soft: #5A6B82;
+    --navy: #0B1D3A;
+    --gold: #B68D2C;
+    --gold-light: #E4C36A;
+    --gold-tint: rgba(182, 141, 44, 0.14);
+    --line: rgba(11, 25, 44, 0.10);
+    --green: #0E7C5B;
+    --green-soft: #DCFCE7;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --crimson: #B91C1C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Ethiopic", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink);
+    min-height: 100vh; padding-bottom: 108px; line-height: 1.45;
+  }
+
+  /* LOGIN */
+  .login-wrap {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: linear-gradient(155deg, #071326 0%, #0E2447 60%, #061022 100%);
+  }
+  .login-card {
+    width: 100%; max-width: 390px; background: #fff; border-radius: 22px; padding: 26px 22px;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.35); border-top: 4px solid var(--gold-light);
+  }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 800; color: var(--gold);
+    background: var(--gold-tint); padding: 4px 10px; border-radius: 99px; margin-bottom: 10px;
+  }
+  .l-title { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .l-sub { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 16px; }
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--navy); color: #fff; padding: 11px 15px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 2px solid var(--gold-light);
+  }
+  .tb-title { font-size: 14px; font-weight: 800; }
+  .tb-sub { font-size: 11px; color: var(--gold-light); }
+  .tb-btn {
+    border: 1px solid rgba(228,195,106,0.45); background: rgba(255,255,255,0.08);
+    color: var(--gold-light); font-size: 11.5px; font-weight: 800;
+    padding: 6px 11px; border-radius: 99px; cursor: pointer;
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 12px 14px 0; }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+  .st-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+    padding: 8px 4px; text-align: center;
+  }
+  .st-n { font-size: 17px; font-weight: 800; color: var(--navy); }
+  .st-l { font-size: 10px; font-weight: 700; color: var(--ink-soft); }
+
+  /* CARDS */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 13px 14px; margin-bottom: 12px;
+  }
+  .lbl { display: block; font-size: 11.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .inp, .ta {
+    width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--line);
+    font-size: 13.5px; font-family: inherit; color: var(--ink); outline: none; background: #fff;
+  }
+  .inp:focus, .ta:focus { border-color: var(--gold); }
+  .ta { min-height: 82px; resize: vertical; line-height: 1.45; }
+
+  .seg-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+  .seg-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0; padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 800;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink-soft); cursor: pointer;
+  }
+  .chip.active { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+
+  .tpl-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--ink-soft); margin-top: 6px;
+  }
+  .btn-main {
+    width: 100%; padding: 13px; border-radius: 13px; border: 0;
+    background: var(--navy); color: var(--gold-light); font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn-main:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-sm {
+    padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--navy); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .btn-sync {
+    background: var(--green-soft); color: var(--green); border-color: rgba(14,124,91,0.3);
+  }
+
+  /* STUDENT LIST */
+  .list-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  }
+  .row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 13px; border-bottom: 1px solid var(--line);
+  }
+  .row:last-child { border-bottom: 0; }
+  .row.sent { background: #F0FDF4; opacity: 0.78; }
+  .r-left { min-width: 0; flex: 1; }
+  .r-name { font-size: 13.5px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .r-tag {
+    display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+    background: var(--green-soft); color: var(--green); margin-left: 5px;
+  }
+  .r-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .sms-btn {
+    display: inline-block; text-decoration: none; padding: 8px 13px; border-radius: 10px;
+    background: var(--green); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .row.sent .sms-btn { background: #64748B; }
+  .chk-btn {
+    width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid var(--line);
+    background: #fff; font-size: 14px; cursor: pointer; color: var(--green); font-weight: 800;
+  }
+
+  /* STICKY 1-TAP AUTO-NEXT BAR */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(8px);
+    padding: 10px 14px 14px; border-top: 2px solid var(--gold-light);
+  }
+  .dock-inner { max-width: 640px; margin: 0 auto; display: flex; gap: 8px; align-items: center; }
+  .next-btn {
+    flex: 1; display: block; text-align: center; text-decoration: none;
+    padding: 13px 12px; border-radius: 13px; background: var(--green); color: #fff;
+    font-size: 14px; font-weight: 800; box-shadow: 0 6px 18px rgba(14,124,91,0.35);
+  }
+  .next-btn.done { background: var(--gold); color: var(--navy); }
+  .dock-sync {
+    padding: 13px 12px; border-radius: 13px; border: 1px solid rgba(228,195,106,0.5);
+    background: rgba(255,255,255,0.1); color: var(--gold-light); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  .toast {
+    position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: #fff; padding: 9px 16px; border-radius: 99px;
+    font-size: 12px; font-weight: 800; z-index: 90; display: none; white-space: nowrap;
+    border: 1px solid var(--gold-light); box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- 1. PIN LOGIN -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <span class="badge">☧ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</span>
+    <div class="l-title">📩 ፈጣን 1-ንክኪ የSMS መላኪያ</div>
+    <div class="l-sub">በMaster_Remedial ላይ ተመዝግበው ቦቱን ገና ላልጀመሩ ተማሪዎች በራስህ SIM SMS Package በስማቸው እየጠራ በቅጽበት ይልካል።</div>
+    <label class="lbl">የመዝጋቢዎች የይለፍ ኮድ (PIN)</label>
+    <input id="pinInp" class="inp" type="password" placeholder="PIN ያስገቡ (GG2019R)" style="letter-spacing:2px;font-weight:800;margin-bottom:14px">
+    <button id="loginBtn" class="btn-main" onclick="doLogin()">ዝርዝሩን አውጣና ጀምር</button>
+    <div id="loginErr" style="color:var(--crimson);font-size:12px;font-weight:700;margin-top:9px;text-align:center"></div>
+  </div>
+</div>
+
+<!-- 2. MAIN SMS LAUNCHER -->
+<div id="mainApp" style="display:none">
+  <header class="topbar">
+    <div>
+      <div class="tb-title">📩 የሬሜዲያል ፈጣን SMS መላኪያ</div>
+      <div class="tb-sub" id="tbSub">ቦቱን ያልጀመሩ ብቻ</div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="tb-btn" onclick="loadPendingList()">↻ አድስ</button>
+      <button class="tb-btn" onclick="logout()">ውጣ</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Stats -->
+    <div class="stats">
+      <div class="st-box">
+        <div class="st-n" id="stPending" style="color:var(--amber)">0</div>
+        <div class="st-l">ቀሪ SMS</div>
+      </div>
+      <div class="st-box">
+        <div class="st-n" id="stSent" style="color:var(--green)">0</div>
+        <div class="st-l">SMS የተላከ</div>
+      </div>
+      <div class="st-box">
+        <div class="st-n" id="stOnBot">0</div>
+        <div class="st-l">ቦት የጀመሩ</div>
+      </div>
+      <div class="st-box">
+        <div class="st-n" id="stTotal">0</div>
+        <div class="st-l">ጠቅላላ ምዝገባ</div>
+      </div>
+    </div>
+
+    <!-- Template Picker -->
+    <div class="card">
+      <label class="lbl">1. የSMS መልዕክት ዓይነት ምረጥ (በጾታ እና በስም ራሱ ይቀየራል)</label>
+      <div class="seg-row" style="margin-bottom:9px">
+        <button type="button" id="tpl1" class="chip active" onclick="selectTemplate(1)">⚡ ዌልካም + ቦት (አጭር / 2 SMS)</button>
+        <button type="button" id="tpl2" class="chip" onclick="selectTemplate(2)">⛪ ሙሉ ዌልካም + ቦት (3 SMS)</button>
+        <button type="button" id="tpl3" class="chip" onclick="selectTemplate(3)">🤖 ቦቱን ጀምሩ ብቻ (2 SMS)</button>
+        <button type="button" id="tpl4" class="chip" onclick="selectTemplate(4)">✏️ የራሴ ጽሑፍ</button>
+      </div>
+      <textarea id="tplBox" class="ta" oninput="onTemplateEdited()"></textarea>
+      <div class="tpl-meta">
+        <span id="tplPreviewInfo">2 SMS (~130 ፊደል)</span>
+        <span><code>{ስም}</code> እና <code>{ጀምር}</code> ራሱ ይቀየራል</span>
+      </div>
+    </div>
+
+    <!-- Filters & Batch Selector -->
+    <div class="card">
+      <label class="lbl">2. ምድብ እና ባች ምረጥ (ለብዙ ላኪዎች ለማከፋፈል)</label>
+      <div class="seg-row" style="margin-bottom:8px">
+        <button type="button" id="fUnsent" class="chip active" onclick="setStatusFilter('UNSENT')">ያልተላከላቸው ብቻ</button>
+        <button type="button" id="fAll" class="chip" onclick="setStatusFilter('ALL')">ሁሉም</button>
+        <button type="button" id="gAll" class="chip active" onclick="setGenderFilter('ALL')">ወንድ + ሴት</button>
+        <button type="button" id="gM" class="chip" onclick="setGenderFilter('M')">ወንዶች</button>
+        <button type="button" id="gF" class="chip" onclick="setGenderFilter('F')">ሴቶች</button>
+      </div>
+      <div id="batchRow" class="seg-row" style="margin-bottom:9px"></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button type="button" class="btn-sm" onclick="copyBulkNumbers20()">📋 ቀጣይ 20 ስልኮችን ኮፒ (ለGroup SMS)</button>
+        <button type="button" id="syncTopBtn" class="btn-sm btn-sync" onclick="syncMarkedToSheet(true)">☁️ የተላኩትን ሺት ላይ መዝግብ (0)</button>
+      </div>
+    </div>
+
+    <!-- Student Rows -->
+    <div id="listBox" class="list-card"></div>
+  </div>
+</div>
+
+<!-- STICKY 1-TAP AUTO-NEXT DOCK -->
+<div id="dockBar" class="dock" style="display:none">
+  <div class="dock-inner">
+    <a id="autoNextLink" href="#" class="next-btn" onclick="onAutoNextTap(event)">📩 ቀጣዩን ላክ</a>
+    <button type="button" id="dockSyncBtn" class="dock-sync" onclick="syncMarkedToSheet(true)">☁️ 0</button>
+  </div>
+</div>
+
+<script>
+  var API_URL = "https://script.google.com/macros/s/AKfycbzcB84pn8jd3mFZgVLNLRVPqbH-xVIYMMj8hvEacUtEhcDJ0Wtfnpoy06XGJhf8VOAL/exec";
+  var SENT_LOCAL_KEY = "REM_SMS_SENT_IDS_V1";
+  var UNSYNCED_KEY = "REM_SMS_UNSYNCED_V1";
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  var TEMPLATES = {
+    1: "ሰላም {ስም}! የወልቂጤ ዩ. ግቢ ጉባኤ ዌልካም ሐሙስ 24 እና ዓርብ 25 ከ11:20 በኤዋን ቅ.ሚካኤል። ቦቱን {ጀምር}፦ https://t.me/WKUGG_19_Bot?start=remedial",
+    2: "ሰላም {ስም}! እንኳን ወደ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ በሰላም መጡ! ልዩ የሬሜዲያል ዌልካም ሐሙስ 24 እና ዓርብ 25 ከ11:20 በኤዋን ቅ.ሚካኤል ይካሄዳል። መታወቂያና ቱቶሪያል ለማግኘት ቦቱን {ጀምር}፦ https://t.me/WKUGG_19_Bot?start=remedial",
+    3: "ሰላም {ስም}! ከወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ ነው። ዲጂታል መታወቂያና የሬሜዲያል ቱቶሪያል ለማግኘት ቦቱን {ጀምር}፦ https://t.me/WKUGG_19_Bot?start=remedial"
+  };
+
+  var S = {
+    pin: "",
+    list: [],
+    summary: { totalReg: 0, onBot: 0, pendingBot: 0, alreadySms: 0 },
+    sentMap: {},
+    unsyncedIds: [],
+    statusFilter: "UNSENT",
+    genderFilter: "ALL",
+    batchIdx: 0,
+    tplId: 1,
+    customTpl: TEMPLATES[1],
+    filtered: []
+  };
+
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.style.display = "block";
+    setTimeout(function() { t.style.display = "none"; }, 2800);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function loadLocalState() {
+    try { S.sentMap = JSON.parse(localStorage.getItem(SENT_LOCAL_KEY) || "{}") || {}; } catch(e) { S.sentMap = {}; }
+    try { S.unsyncedIds = JSON.parse(localStorage.getItem(UNSYNCED_KEY) || "[]") || []; } catch(e) { S.unsyncedIds = []; }
+  }
+  function saveLocalState() {
+    try { localStorage.setItem(SENT_LOCAL_KEY, JSON.stringify(S.sentMap)); } catch(e){}
+    try { localStorage.setItem(UNSYNCED_KEY, JSON.stringify(S.unsyncedIds)); } catch(e){}
+    updateSyncButtons();
+  }
+
+  function doLogin() {
+    var pin = document.getElementById("pinInp").value.trim();
+    var err = document.getElementById("loginErr");
+    err.textContent = "";
+    if (!pin) { err.textContent = "እባክዎ PIN ያስገቡ።"; return; }
+    S.pin = pin;
+    var btn = document.getElementById("loginBtn");
+    btn.disabled = true; btn.textContent = "በማውጣት ላይ...";
+
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ remedialAction: "smsPending", pin: pin })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      btn.disabled = false; btn.textContent = "ዝርዝሩን አውጣና ጀምር";
+      if (!res || !res.ok) {
+        err.textContent = (res && res.msg) ? res.msg : "መግባት አልተቻለም።";
+        return;
+      }
+      try { localStorage.setItem("REM_SMS_PIN", pin); } catch(e){}
+      applyPendingResponse(res);
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "block";
+      document.getElementById("dockBar").style.display = "block";
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = "ዝርዝሩን አውጣና ጀምር";
+      err.textContent = "ኢንተርኔት አልተገኘም ወይም ሰርቨሩ አልመለሰም።";
+    });
+  }
+
+  function loadPendingList() {
+    toast("በማደስ ላይ...");
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ remedialAction: "smsPending", pin: S.pin })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res && res.ok) {
+        applyPendingResponse(res);
+        toast("ዝርዝሩ ታድሷል!");
+      }
+    })
+    .catch(function() { toast("ኔትወርክ አልተገኘም።"); });
+  }
+
+  function applyPendingResponse(res) {
+    S.summary = res.summary || S.summary;
+    S.list = (res.list || []).map(function(a) {
+      if (a[7] === 1) S.sentMap[a[0]] = true;
+      return {
+        remId: a[0], nameAm: a[1], greet: a[2], gen: a[3],
+        phone: a[4], block: a[5], dorm: a[6], sheetSent: a[7] === 1
+      };
+    });
+    saveLocalState();
+    buildBatchChips();
+    renderList();
+  }
+
+  function selectTemplate(id) {
+    S.tplId = id;
+    [1,2,3,4].forEach(function(k) {
+      document.getElementById("tpl" + k).classList.toggle("active", k === id);
+    });
+    var box = document.getElementById("tplBox");
+    if (id !== 4) {
+      S.customTpl = TEMPLATES[id];
+      box.value = S.customTpl;
+    } else {
+      box.focus();
+    }
+    updateTplInfo();
+    renderList();
+  }
+
+  function onTemplateEdited() {
+    S.customTpl = document.getElementById("tplBox").value;
+    S.tplId = 4;
+    [1,2,3,4].forEach(function(k) {
+      document.getElementById("tpl" + k).classList.toggle("active", k === 4);
+    });
+    updateTplInfo();
+    renderList();
+  }
+
+  function buildMessageForStudent(st) {
+    var hasClergy = /^(ዲ\/ን|ቀሲስ)/.test(st.greet);
+    var sal = (st.gen === "F")
+      ? ("ውድ እህታችን " + st.greet)
+      : (hasClergy ? ("ውድ " + st.greet) : ("ውድ ወንድማችን " + st.greet));
+    var verb = (st.gen === "F") ? "ጀምሪ" : "ጀምር";
+    return (S.customTpl || TEMPLATES[1])
+      .replace(/\{ስም\}/g, sal)
+      .replace(/\{ጀምር\}/g, verb);
+  }
+
+  function buildSmsHref(phone, body) {
+    var sep = IS_IOS ? "&" : "?";
+    return "sms:" + encodeURIComponent(phone) + sep + "body=" + encodeURIComponent(body);
+  }
+
+  function updateTplInfo() {
+    var sample = buildMessageForStudent({ greet: "ቃልኪዳን", gen: "F" });
+    var len = sample.length;
+    var segs = len <= 70 ? 1 : Math.ceil(len / 67);
+    document.getElementById("tplPreviewInfo").textContent = "ርዝመት፦ " + len + " ፊደል (" + segs + " SMS)";
+  }
+
+  function setStatusFilter(f) {
+    S.statusFilter = f;
+    document.getElementById("fUnsent").classList.toggle("active", f === "UNSENT");
+    document.getElementById("fAll").classList.toggle("active", f === "ALL");
+    renderList();
+  }
+  function setGenderFilter(g) {
+    S.genderFilter = g;
+    S.batchIdx = 0;
+    document.getElementById("gAll").classList.toggle("active", g === "ALL");
+    document.getElementById("gM").classList.toggle("active", g === "M");
+    document.getElementById("gF").classList.toggle("active", g === "F");
+    buildBatchChips();
+    renderList();
+  }
+  function setBatch(bIdx) {
+    S.batchIdx = bIdx;
+    buildBatchChips();
+    renderList();
+  }
+
+  function getGenderFiltered() {
+    return S.list.filter(function(st) {
+      return S.genderFilter === "ALL" || st.gen === S.genderFilter;
+    });
+  }
+
+  function buildBatchChips() {
+    var base = getGenderFiltered();
+    var totalB = Math.ceil(base.length / 50);
+    var html = '<button type="button" class="chip ' + (S.batchIdx === 0 ? 'active' : '') + '" onclick="setBatch(0)">ሁሉም (' + base.length + ')</button>';
+    for (var b = 1; b <= totalB; b++) {
+      var a = (b - 1) * 50 + 1;
+      var z = Math.min(b * 50, base.length);
+      html += '<button type="button" class="chip ' + (S.batchIdx === b ? 'active' : '') + '" onclick="setBatch(' + b + ')">ባች ' + b + ' (' + a + '–' + z + ')</button>';
+    }
+    document.getElementById("batchRow").innerHTML = html;
+  }
+
+  function renderList() {
+    var base = getGenderFiltered();
+    if (S.batchIdx > 0) {
+      var start = (S.batchIdx - 1) * 50;
+      base = base.slice(start, start + 50);
+    }
+
+    var totalSentAll = 0;
+    S.list.forEach(function(x) { if (S.sentMap[x.remId]) totalSentAll++; });
+    document.getElementById("stPending").textContent = Math.max(0, S.list.length - totalSentAll);
+    document.getElementById("stSent").textContent = totalSentAll;
+    document.getElementById("stOnBot").textContent = S.summary.onBot || 0;
+    document.getElementById("stTotal").textContent = S.summary.totalReg || 0;
+    document.getElementById("tbSub").textContent = "ቦት ያልጀመሩ፦ " + S.list.length + " | ቀሪ SMS፦ " + Math.max(0, S.list.length - totalSentAll);
+
+    S.filtered = base.filter(function(st) {
+      return S.statusFilter === "ALL" || !S.sentMap[st.remId];
+    });
+
+    var box = document.getElementById("listBox");
+    if (S.filtered.length === 0) {
+      box.innerHTML = '<div style="padding:24px;text-align:center;color:var(--green);font-weight:800">🎉 በዚህ ምድብ ውስጥ ለሁሉም SMS ተልኳል!</div>';
+      updateAutoNextDock();
+      return;
+    }
+
+    box.innerHTML = S.filtered.map(function(st, i) {
+      var isSent = Boolean(S.sentMap[st.remId]);
+      var body = buildMessageForStudent(st);
+      var href = buildSmsHref(st.phone, body);
+      return '<div class="row ' + (isSent ? 'sent' : '') + '">' +
+        '<div class="r-left">' +
+          '<div class="r-name">' + (i + 1) + '. ' + esc(st.nameAm) + (isSent ? '<span class="r-tag">✓ ተልኳል</span>' : '') + '</div>' +
+          '<div class="r-sub">' + esc(st.phone) + ' • ' + esc(st.block) + '/' + esc(st.dorm) + ' • ' + esc(st.remId) + '</div>' +
+        '</div>' +
+        '<div class="r-actions">' +
+          '<button type="button" class="chk-btn" title="ሁኔታ ቀይር" onclick="toggleSent(\'' + esc(st.remId) + '\')">' + (isSent ? '✓' : '') + '</button>' +
+          '<a class="sms-btn" href="' + href + '" onclick="markSentNow(\'' + esc(st.remId) + '\')">📩 ላክ</a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    updateAutoNextDock();
+  }
+
+  function getNextUnsentInBatch() {
+    var base = getGenderFiltered();
+    if (S.batchIdx > 0) base = base.slice((S.batchIdx - 1) * 50, S.batchIdx * 50);
+    for (var i = 0; i < base.length; i++) {
+      if (!S.sentMap[base[i].remId]) return { st: base[i], remCount: base.filter(function(x){ return !S.sentMap[x.remId]; }).length };
+    }
+    return null;
+  }
+
+  function updateAutoNextDock() {
+    var btn = document.getElementById("autoNextLink");
+    var nxt = getNextUnsentInBatch();
+    if (!nxt) {
+      btn.className = "next-btn done";
+      btn.href = "#";
+      btn.textContent = "🎉 በዚህ ባች ሁሉም ተልከዋል!";
+      return;
+    }
+    btn.className = "next-btn";
+    btn.href = buildSmsHref(nxt.st.phone, buildMessageForStudent(nxt.st));
+    btn.textContent = "📩 ቀጣዩን ላክ ▸ " + nxt.st.greet + " (ቀሪ: " + nxt.remCount + ")";
+  }
+
+  function onAutoNextTap(e) {
+    var nxt = getNextUnsentInBatch();
+    if (!nxt) { e.preventDefault(); toast("በዚህ ባች ለሁሉም ተልኳል!"); return; }
+    var targetId = nxt.st.remId;
+    setTimeout(function() { markSentNow(targetId); }, 150);
+  }
+
+  function markSentNow(remId) {
+    if (!S.sentMap[remId]) {
+      S.sentMap[remId] = true;
+      if (S.unsyncedIds.indexOf(remId) === -1) S.unsyncedIds.push(remId);
+      saveLocalState();
+      renderList();
+      if (S.unsyncedIds.length >= 10) syncMarkedToSheet(false);
+    }
+  }
+
+  function toggleSent(remId) {
+    if (S.sentMap[remId]) {
+      delete S.sentMap[remId];
+      S.unsyncedIds = S.unsyncedIds.filter(function(x) { return x !== remId; });
+    } else {
+      S.sentMap[remId] = true;
+      if (S.unsyncedIds.indexOf(remId) === -1) S.unsyncedIds.push(remId);
+    }
+    saveLocalState();
+    renderList();
+  }
+
+  function updateSyncButtons() {
+    var n = S.unsyncedIds.length;
+    document.getElementById("syncTopBtn").textContent = "☁️ የተላኩትን ሺት ላይ መዝግብ (" + n + ")";
+    document.getElementById("dockSyncBtn").textContent = "☁️ " + n;
+  }
+
+  function syncMarkedToSheet(showFeedback) {
+    if (S.unsyncedIds.length === 0) {
+      if (showFeedback) toast("ሁሉም ሺት ላይ ተመዝግበዋል!");
+      return;
+    }
+    var toSend = S.unsyncedIds.slice();
+    if (showFeedback) toast("ሺት ላይ በመመዝገብ ላይ...");
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ remedialAction: "markSmsSent", pin: S.pin, remIds: toSend })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res && res.ok) {
+        S.unsyncedIds = S.unsyncedIds.filter(function(id) { return toSend.indexOf(id) === -1; });
+        saveLocalState();
+        if (showFeedback) toast("✅ " + toSend.length + " SMS✓ ሺት ላይ ተመዝግቧል!");
+      }
+    })
+    .catch(function() { if (showFeedback) toast("ኔትወርክ አልተገኘም — ቆይተህ ሞክር።"); });
+  }
+
+  function copyBulkNumbers20() {
+    var base = getGenderFiltered();
+    if (S.batchIdx > 0) base = base.slice((S.batchIdx - 1) * 50, S.batchIdx * 50);
+    var unsent = base.filter(function(x) { return !S.sentMap[x.remId]; }).slice(0, 20);
+    if (unsent.length === 0) { toast("ቀሪ ስልክ ቁጥር የለም!"); return; }
+    var phones = unsent.map(function(x) { return x.phone; }).join(",");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phones).then(function() {
+        toast("📋 " + unsent.length + " ስልክ ቁጥሮች ኮፒ ተደርገዋል!");
+      });
+    }
+  }
+
+  function logout() {
+    try { localStorage.removeItem("REM_SMS_PIN"); } catch(e){}
+    location.reload();
+  }
+
+  (function init() {
+    loadLocalState();
+    document.getElementById("tplBox").value = TEMPLATES[1];
+    updateTplInfo();
+    updateSyncButtons();
+    try {
+      var savedPin = localStorage.getItem("REM_SMS_PIN") || "";
+      if (!savedPin) {
+        var auth = JSON.parse(localStorage.getItem("REM_AUTH") || "null");
+        if (auth && auth.pin) savedPin = auth.pin;
+      }
+      if (savedPin) document.getElementById("pinInp").value = savedPin;
+    } catch(e){}
+  })();
+</script>
+</body>
+</html>
