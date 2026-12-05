@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="WKU ግቢ ጉባኤ">
+<meta name="theme-color" content="#0B1D3A">
+<link rel="apple-touch-icon" sizes="180x180" href="./app-icon.png">
+<link rel="icon" type="image/png" href="./app-icon.png">
+<title>WKU ግቢ ጉባኤ — የቤተሰብ መጥሪያ V2.1</title>
+<style>
+  :root {
+    --bg: #F4F5F7;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --soft: #64748B;
+    --navy: #0B1D3A;
+    --navy2: #132C55;
+    --gold: #C49A34;
+    --gold-l: #E9CA76;
+    --gold-bg: #FEF9E7;
+    --line: rgba(15, 23, 42, 0.09);
+    --tg: #0088CC;
+    --sms: #0E7C5B;
+    --call: #1E3A8A;
+    --ok-bg: #ECFDF5;
+    --warn: #B45309;
+    --danger: #DC2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Ethiopic", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink);
+    min-height: 100vh; padding-bottom: 138px; line-height: 1.45;
+  }
+
+  /* LOGIN */
+  .login-wrap {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: linear-gradient(160deg, #071326 0%, #102A54 60%, #071326 100%);
+  }
+  .login-card {
+    width: 100%; max-width: 380px; background: #fff; border-radius: 24px; padding: 26px 22px;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.38); border-top: 4px solid var(--gold-l);
+  }
+  .l-badge {
+    display: inline-block; font-size: 11px; font-weight: 800; color: #8A6716;
+    background: var(--gold-bg); padding: 4px 10px; border-radius: 99px; margin-bottom: 10px;
+  }
+  .l-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .l-sub { font-size: 12.5px; color: var(--soft); margin-bottom: 18px; }
+  .role-hint {
+    background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; font-size: 11.5px; color: var(--soft); margin-top: 14px;
+  }
+  .role-hint b { color: var(--navy); }
+
+  /* COMPACT TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--navy); color: #fff; padding: 11px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 2px solid var(--gold-l);
+  }
+  .tb-title { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-sub { font-size: 11px; color: var(--gold-l); margin-top: 1px; }
+  .icon-btn {
+    border: 1px solid rgba(233,202,118,0.4); background: rgba(255,255,255,0.08);
+    color: var(--gold-l); font-size: 12px; font-weight: 800;
+    padding: 6px 10px; border-radius: 99px; cursor: pointer;
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 10px 12px 0; }
+
+  /* COMPACT CONTEXT STRIP (1-LINE EVENT + PROGRESS) */
+  .event-strip {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ev-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .ev-meta { font-size: 11px; color: var(--soft); margin-top: 1px; }
+  .ev-tag {
+    display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 99px;
+    background: var(--gold-bg); color: #8A6716; margin-left: 5px;
+  }
+  .prog-wrap {
+    height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 7px;
+  }
+  .prog-bar { height: 100%; background: var(--sms); border-radius: 99px; transition: width 0.25s ease; }
+
+  /* ULTRA-COMPACT FILTER BAR (TAKES ONLY 1 ROW!) */
+  .toolbar {
+    display: flex; align-items: center; gap: 7px; margin-bottom: 10px;
+  }
+  .search-wrap { flex: 1; position: relative; }
+  .search-inp {
+    width: 100%; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: #fff; font-size: 13px; color: var(--ink); outline: none; font-family: inherit;
+  }
+  .search-inp:focus { border-color: var(--gold); }
+  .pill-btn {
+    flex-shrink: 0; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--navy); font-size: 12px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .pill-btn.active { background: var(--navy); color: var(--gold-l); border-color: var(--navy); }
+  .pill-sync { background: var(--ok-bg); color: var(--sms); border-color: rgba(14,124,91,0.28); }
+
+  /* ACTIVE FILTER CHIPS (SMALL SUMMARY ROW) */
+  .chip-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 4px; scrollbar-width: none;
+  }
+  .chip-strip::-webkit-scrollbar { display: none; }
+  .mini-chip {
+    flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+    background: #E2E8F0; color: var(--navy); border: 0; cursor: pointer;
+  }
+  .mini-chip.dark { background: var(--navy); color: var(--gold-l); }
+  .mini-chip.green { background: var(--ok-bg); color: var(--sms); }
+  .mini-chip.amber { background: #FEF3C7; color: var(--warn); }
+
+  /* STUDENT CARDS (CLEAN & SPACIOUS) */
+  .stu-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 13px 14px; margin-bottom: 9px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .stu-card.done { background: #F0FDF4; border-color: rgba(14,124,91,0.25); opacity: 0.78; }
+  .stu-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .stu-name { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+  .stu-sub { font-size: 11.5px; color: var(--soft); margin-top: 2px; }
+  .stu-par {
+    display: inline-block; font-size: 11px; font-weight: 700; color: #0F5132;
+    background: var(--ok-bg); padding: 2px 8px; border-radius: 8px; margin-top: 5px;
+  }
+  .done-badge {
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    background: var(--ok-bg); color: var(--sms); margin-left: 6px;
+  }
+  .chk-btn {
+    width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: #fff; font-size: 15px; font-weight: 800; color: var(--sms); cursor: pointer; flex-shrink: 0;
+  }
+  .act-row {
+    display: grid; grid-template-columns: 1.15fr 1.15fr 0.85fr; gap: 7px; margin-top: 11px;
+  }
+  .act-btn {
+    padding: 9px 6px; border-radius: 10px; border: 0; color: #fff;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .b-tg { background: var(--tg); }
+  .b-sms { background: var(--sms); }
+  .b-call { background: var(--call); }
+
+  /* FAMILY OVERSIGHT CARDS (DECENTRALIZATION VIEW!) */
+  .fam-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 13px 14px; margin-bottom: 10px;
+  }
+  .fam-card.complete { border-color: rgba(14,124,91,0.32); background: #F0FDF4; }
+  .fam-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .fam-id { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+  .fam-stat { font-size: 12px; font-weight: 800; color: var(--warn); }
+  .fam-stat.ok { color: var(--sms); }
+  .par-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 9px; background: #F8FAFC; border-radius: 10px; margin-top: 7px;
+  }
+  .par-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+  .par-acts { display: flex; gap: 5px; flex-shrink: 0; }
+  .tiny-btn {
+    padding: 5px 9px; border-radius: 8px; border: 0; color: #fff;
+    font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .fam-open-btn {
+    width: 100%; margin-top: 8px; padding: 8px; border-radius: 10px;
+    border: 1px solid var(--line); background: #fff; color: var(--navy);
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  /* CAMPAIGN CARDS (ADMIN/FATHER TAB) */
+  .camp-card {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 13px 14px; margin-bottom: 10px;
+  }
+  .camp-card.selected { border-color: var(--gold); background: #FFFDF7; }
+  .camp-scope {
+    display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+    margin-bottom: 6px;
+  }
+  .sc-all { background: #E0F2FE; color: #0369A1; }
+  .sc-one { background: #FEF3C7; color: #92400E; }
+
+  /* FORMS */
+  .lbl { display: block; font-size: 11.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .inp, .sel, .ta {
+    width: 100%; padding: 10px 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    font-size: 13px; font-family: inherit; color: var(--ink); outline: none; background: #fff;
+  }
+  .inp:focus, .sel:focus, .ta:focus { border-color: var(--gold); }
+  .ta { min-height: 98px; resize: vertical; line-height: 1.45; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-main {
+    width: 100%; padding: 13px; border-radius: 13px; border: 0;
+    background: var(--navy); color: var(--gold-l); font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .btn-main:disabled { opacity: 0.55; }
+  .btn-sec {
+    width: 100%; padding: 11px; border-radius: 12px; border: 1.5px solid var(--navy);
+    background: #fff; color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+
+  /* STICKY 1-TAP NEXT BAR (ABOVE BOTTOM NAV) */
+  .next-bar {
+    position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); z-index: 38;
+    background: rgba(11, 29, 58, 0.96); padding: 8px 12px;
+    border-top: 1.5px solid var(--gold-l);
+  }
+  .next-bar.solo { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .next-inner { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1.15fr auto; gap: 7px; }
+  .n-btn {
+    padding: 10px 8px; border-radius: 11px; border: 0; color: #fff;
+    font-size: 12.5px; font-weight: 800; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .n-call {
+    padding: 10px 13px; border-radius: 11px; border: 0;
+    background: var(--gold); color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+
+  /* CLEAN BOTTOM NAVIGATION BAR (FOR ADMIN & FATHER) */
+  .bnav {
+    position: fixed; left: 0; right: 0; bottom: 0; min-height: 56px; padding-bottom: env(safe-area-inset-bottom); z-index: 42;
+    background: #fff; border-top: 1px solid var(--line);
+    display: flex; align-items: stretch; justify-content: space-around;
+  }
+  .bnav-btn {
+    flex: 1; border: 0; background: transparent; color: var(--soft);
+    font-size: 11px; font-weight: 800; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .bnav-btn.active { color: var(--navy); border-top: 2.5px solid var(--gold); background: #FFFDF7; }
+  .bnav-ic { font-size: 17px; line-height: 1; }
+
+  /* BOTTOM SHEET MODAL (FILTERS + PREVIEW + CAMPAIGN EDITOR) */
+  .sheet-bg {
+    position: fixed; inset: 0; z-index: 80; background: rgba(7,19,38,0.68);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .sheet-bg.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+    background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px 26px;
+    border-top: 3px solid var(--gold-l);
+  }
+  .sh-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+  .sh-title { font-size: 15.5px; font-weight: 800; color: var(--navy); }
+  .sh-x {
+    border: 0; background: var(--bg); color: var(--navy); width: 32px; height: 32px;
+    border-radius: 99px; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .pv-box {
+    background: #F8FAFC; border: 1px dashed rgba(15,23,42,0.2); border-radius: 12px;
+    padding: 11px 12px; font-size: 12.5px; white-space: pre-wrap; line-height: 1.5; margin-top: 8px;
+  }
+  .load-more {
+    width: 100%; padding: 11px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .toast {
+    position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: #fff; padding: 9px 15px; border-radius: 99px;
+    font-size: 12px; font-weight: 800; z-index: 95; display: none; white-space: nowrap;
+    border: 1px solid var(--gold-l); box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- 1. LOGIN SCREEN -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <span class="l-badge">☧ ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ • V2</span>
+    <div class="l-title">📱 የቤተሰብ መጥሪያ አፕ</div>
+    <div class="l-sub">በራስዎ ስልክ ቁጥርና PIN ይግቡ — ቀላል፣ ንጹሕ እና ያልተላከውን ብቻ <b>ቀጣይ ቀጣይ</b> እያለ የሚልክ።</div>
+    <label class="lbl">ስልክ ቁጥር (09... ወይም 07...)</label>
+    <input id="phoneInp" class="inp" type="tel" inputmode="numeric" placeholder="09XXXXXXXX" style="margin-bottom:10px;font-weight:800">
+    <label class="lbl">የይለፍ ኮድ (PIN)</label>
+    <input id="pinInp" class="inp" type="password" placeholder="PIN ያስገቡ" style="letter-spacing:2px;font-weight:800;margin-bottom:14px">
+    <button id="loginBtn" class="btn-main" onclick="doLogin()">ግባና ዝርዝሬን ክፈት</button>
+    <div id="loginErr" style="color:var(--danger);font-size:12px;font-weight:700;margin-top:9px;text-align:center"></div>
+    <div class="role-hint">
+      <b>👨👩 የቤተሰብ አባት / እናት፦</b> በራስዎ ስልክ እና በ<b>2019</b> PIN ሲገቡ <b>የራስዎን 7–10 ልጆች ብቻ</b> ያያሉ!<br>
+      <b>⛪ የንስሐ አባት ተጠሪ፦</b> በተሰጠዎት የግል PIN ይግቡ።
+    </div>
+  </div>
+</div>
+
+<!-- 2. MAIN APP -->
+<div id="mainApp" style="display:none">
+  <header class="topbar">
+    <div style="min-width:0">
+      <div class="tb-title" id="tbName">☧ WKU ግቢ ጉባኤ</div>
+      <div class="tb-sub" id="tbScope">...</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-shrink:0">
+      <button class="icon-btn" onclick="refreshAll()">↻</button>
+      <button class="icon-btn" onclick="logout()">ውጣ</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- ========== TAB 1: OUTREACH / STUDENTS (DEFAULT FOR PARENT & ADMIN) ========== -->
+    <div id="viewSend">
+      <!-- Compact 1-line Event + Progress Card -->
+      <div class="event-strip" onclick="openPreviewSheet()">
+        <div style="min-width:0;flex:1">
+          <div class="ev-title" id="evTitle">መልዕክት አልተመረጠም</div>
+          <div class="ev-meta" id="evMeta">📍 - • ⏰ -</div>
+          <div class="prog-wrap"><div id="progBar" class="prog-bar" style="width:0%"></div></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div id="evStatNum" style="font-size:15px;font-weight:800;color:var(--navy)">0/0</div>
+          <div style="font-size:10px;font-weight:800;color:var(--gold)">👁️ ናሙና</div>
+        </div>
+      </div>
+
+      <!-- Admin Quick Father Selector (loads 1 Father in ~1.5s with ALL Regular + Remedial families!) -->
+      <div id="adminFatherBar" style="display:none;margin-bottom:8px">
+        <select id="topFatherSel" class="sel" style="font-weight:800;border-color:var(--gold)" onchange="onTopFatherChange(this.value)"></select>
+      </div>
+
+      <!-- Compact 1-Row Search + Filter Trigger + Sync -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input id="searchInp" class="search-inp" placeholder="🔍 በስም፣ ስልክ ወይም ቤተሰብ ፈልግ..." oninput="renderStudents()">
+        </div>
+        <button id="filterBtn" type="button" class="pill-btn" onclick="openFilterSheet()">⚙️ ቤተሰብ</button>
+        <button id="syncBtn" type="button" class="pill-btn pill-sync" onclick="syncQueueNow(true)">☁️ 0</button>
+      </div>
+
+      <!-- Active Filter Summary Chips (1 clean line, no clutter!) -->
+      <div id="chipStrip" class="chip-strip"></div>
+
+      <!-- Spacious Student Cards List -->
+      <div id="stuListBox"></div>
+      <button id="moreBtn" type="button" class="load-more" style="display:none" onclick="showMore()">⬇️ ተጨማሪ 40 አሳይ</button>
+    </div>
+
+    <!-- ========== TAB 2: FAMILY LEADERS OVERSIGHT (FATHER & ADMIN) ========== -->
+    <div id="viewFams" style="display:none">
+      <div class="event-strip">
+        <div>
+          <div class="ev-title">🏠 የቤተሰብ አባቶችና እናቶች ክትትል</div>
+          <div class="ev-meta" id="famViewSub">እያንዳንዱ ወላጅ የራሱን 7–10 ልጆች እንዲልክ በ1 ንክኪ አስታውስ!</div>
+        </div>
+        <button type="button" class="pill-btn" onclick="openFilterSheet()">⚙️ አጣራ</button>
+      </div>
+      <input id="famSearchInp" class="search-inp" placeholder="🔍 በቤተሰብ መለያ (REM-FAM/FAM) ወይም በወላጅ ስም ፈልግ..." oninput="renderFamilies()" style="margin-bottom:10px">
+      <div id="famListBox"></div>
+    </div>
+
+    <!-- ========== TAB 3: CAMPAIGNS / MESSAGES (PER-FATHER ISOLATION!) ========== -->
+    <div id="viewCamps" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
+        <div>
+          <div style="font-size:15px;font-weight:800;color:var(--navy)">📣 የመልዕክት እና ፕሮግራም ማዕከል</div>
+          <div style="font-size:11.5px;color:var(--soft)">የአንዱ ንስሐ አባት መልዕክት ሲቀየር ሌሎችን አይነካም!</div>
+        </div>
+        <button type="button" class="pill-btn active" onclick="openCampEditor(null, true)">➕ አዲስ</button>
+      </div>
+      <div id="campListBox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY 1-TAP NEXT-NEXT BAR -->
+<div id="nextBar" class="next-bar" style="display:none">
+  <div class="next-inner">
+    <button type="button" id="dockTg" class="n-btn b-tg" onclick="onDockTap('TG')">💬 TG ▸ ቀጣይ</button>
+    <button type="button" id="dockSms" class="n-btn b-sms" onclick="onDockTap('SMS')">📩 SMS ▸ ቀጣይ</button>
+    <button type="button" id="dockCall" class="n-call" onclick="onDockTap('CALL')">📞 ደውል</button>
+  </div>
+</div>
+
+<!-- CLEAN BOTTOM NAV (HIDDEN FOR PARENTS SO THEIR UI IS ULTRA-SIMPLE) -->
+<nav id="bottomNav" class="bnav" style="display:none">
+  <button type="button" id="navFams" class="bnav-btn" onclick="switchTab('FAMS')">
+    <span class="bnav-ic">🏠</span><span>ቤተሰቦች</span>
+  </button>
+  <button type="button" id="navSend" class="bnav-btn active" onclick="switchTab('SEND')">
+    <span class="bnav-ic">👥</span><span>መላኪያ</span>
+  </button>
+  <button type="button" id="navCamps" class="bnav-btn" onclick="switchTab('CAMPS')">
+    <span class="bnav-ic">📣</span><span>መልዕክቶች</span>
+  </button>
+</nav>
+
+<!-- MODAL 1: CLEAN FILTER BOTTOM SHEET -->
+<div id="filterSheet" class="sheet-bg" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sh-head">
+      <div class="sh-title">⚙️ ዝርዝሩን አጣራ</div>
+      <button type="button" class="sh-x" onclick="closeSheets()">✕</button>
+    </div>
+
+    <div style="margin-bottom:10px">
+      <label class="lbl">📣 የተመረጠው መልዕክት</label>
+      <select id="fCampSel" class="sel"></select>
+    </div>
+
+    <div id="fAdminFatherWrap" style="margin-bottom:10px;display:none">
+      <label class="lbl">⛪ የንስሐ አባት (Admin ብቻ)</label>
+      <select id="fAdminFatherSel" class="sel"></select>
+    </div>
+
+    <div class="grid2" style="margin-bottom:10px">
+      <div>
+        <label class="lbl">🎯 ምድብ</label>
+        <select id="fCohortSel" class="sel">
+          <option value="REMEDIAL">🌱 ሬሜዲያል ብቻ</option>
+          <option value="REGULAR">🎓 ነባር / 1ኛ ዓመት</option>
+          <option value="ALL">📋 ሁሉም</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">🏠 ቤተሰብ</label>
+        <select id="fFamSel" class="sel"><option value="ALL">ሁሉም ቤተሰቦች</option></select>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:15px">
+      <div>
+        <label class="lbl">📌 የመላክ ሁኔታ</label>
+        <select id="fDoneSel" class="sel">
+          <option value="UNDONE">ያልተላከ ብቻ</option>
+          <option value="ALL">ሁሉም (የተላከ + ቀሪ)</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">🤖 የቦት ሁኔታ</label>
+        <select id="fBotSel" class="sel">
+          <option value="ALL">ሁሉም (ቦት +/-)</option>
+          <option value="NO">⚪ ቦት የሌላቸው</option>
+          <option value="YES">🟢 ቦት ያላቸው</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="btn-main" onclick="applyFilters()">✓ ማጣሪያውን ተግብር</button>
+  </div>
+</div>
+
+<!-- MODAL 2: MESSAGE PREVIEW SHEET (TG VS SMS) -->
+<div id="previewSheet" class="sheet-bg" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sh-head">
+      <div class="sh-title">👁️ የመልዕክት ናሙና (TG vs SMS)</div>
+      <button type="button" class="sh-x" onclick="closeSheets()">✕</button>
+    </div>
+    <div class="grid2" style="margin-bottom:8px">
+      <button type="button" id="pvBtnTg" class="pill-btn active" style="justify-content:center" onclick="setPvMode('TG')">💬 Telegram (ሙሉ)</button>
+      <button type="button" id="pvBtnSms" class="pill-btn" style="justify-content:center" onclick="setPvMode('SMS')">📩 SMS (አጭር)</button>
+    </div>
+    <div id="pvBox" class="pv-box"></div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button type="button" class="btn-sec" onclick="copyPreview()">📋 ጽሑፉን ኮፒ አድርግ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: CAMPAIGN EDITOR SHEET (SEPARATE TG & SMS + PER-FATHER ISOLATION!) -->
+<div id="campEditorSheet" class="sheet-bg" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sh-head">
+      <div class="sh-title" id="ceTitle">➕ አዲስ መልዕክት ፍጠር</div>
+      <button type="button" class="sh-x" onclick="closeSheets()">✕</button>
+    </div>
+    <input type="hidden" id="ceId">
+
+    <div style="margin-bottom:9px">
+      <label class="lbl">🎯 ይህ መልዕክት ለየትኛው ንስሐ አባት ነው? (ሌሎችን አይነካም!)</label>
+      <select id="ceTargetFather" class="sel" style="font-weight:800"></select>
+    </div>
+
+    <div style="margin-bottom:9px">
+      <label class="lbl">📌 የፕሮግራሙ / መልዕክቱ ርዕስ</label>
+      <input id="ceCampTitle" class="inp" placeholder="ለምሳሌ፦ እሁድ ኅዳር 27 — የንስሐ አባት ጉባኤ">
+    </div>
+
+    <div class="grid2" style="margin-bottom:9px">
+      <div>
+        <label class="lbl">📍 ቦታ ({ቦታ})</label>
+        <input id="cePlace" class="inp" placeholder="ቅዱስ እስጢፋኖስ">
+      </div>
+      <div>
+        <label class="lbl">⏰ ሰዓት ({ሰዓት})</label>
+        <input id="ceTime" class="inp" placeholder="9:00">
+      </div>
+    </div>
+
+    <div class="chip-strip" style="margin-bottom:8px">
+      <button type="button" class="mini-chip amber" onclick="insertTag('{ስም}')">+ {ስም}</button>
+      <button type="button" class="mini-chip amber" onclick="insertTag('{ንስሐ_አባት}')">+ {ንስሐ_አባት}</button>
+      <button type="button" class="mini-chip amber" onclick="insertTag('{ቤተሰብ}')">+ {ቤተሰብ}</button>
+      <button type="button" class="mini-chip amber" onclick="insertTag('{ወላጅ}')">+ {ወላጅ}</button>
+      <button type="button" class="mini-chip amber" onclick="insertTag('{ቦታ}')">+ {ቦታ}</button>
+      <button type="button" class="mini-chip amber" onclick="insertTag('{ሰዓት}')">+ {ሰዓት}</button>
+      <button type="button" class="mini-chip amber" onclick="insertTag('{ቦት_ሊንክ}')">+ {ቦት_ሊንክ}</button>
+    </div>
+
+    <div style="background:#EFF6FF;padding:10px;border-radius:12px;margin-bottom:9px">
+      <label class="lbl" style="color:var(--tg)">💬 1. የTelegram Inbox ሙሉ መልዕክት (ወንድ)</label>
+      <textarea id="ceTgM" class="ta" onfocus="S.activeTa='ceTgM'" style="margin-bottom:7px"></textarea>
+      <label class="lbl" style="color:var(--tg)">💬 የTelegram Inbox ሙሉ መልዕክት (ሴት — ባዶ ከሆነ የወንዱን ይጠቀማል)</label>
+      <textarea id="ceTgF" class="ta" onfocus="S.activeTa='ceTgF'"></textarea>
+    </div>
+
+    <div style="background:#ECFDF5;padding:10px;border-radius:12px;margin-bottom:12px">
+      <label class="lbl" style="color:var(--sms)">📩 2. የSMS አጭር መልዕክት (ወንድ — SMS ሲነካ ይሄ ይላካል)</label>
+      <textarea id="ceSmsM" class="ta" onfocus="S.activeTa='ceSmsM'" style="margin-bottom:7px;min-height:80px"></textarea>
+      <label class="lbl" style="color:var(--sms)">📩 የSMS አጭር መልዕክት (ሴት — ባዶ ከሆነ የወንዱን ይጠቀማል)</label>
+      <textarea id="ceSmsF" class="ta" onfocus="S.activeTa='ceSmsF'" style="min-height:80px"></textarea>
+    </div>
+
+    <button id="ceSaveBtn" type="button" class="btn-main" onclick="saveCampaign(false)">💾 አስቀምጥ</button>
+    <button id="ceSaveCopyBtn" type="button" class="btn-sec" style="margin-top:8px;display:none" onclick="saveCampaign(true)">✨ እንደ አዲስ ራሱን የቻለ ቅጂ አስቀምጥ (የድሮውን ሳይነካ)</button>
+  </div>
+</div>
+
+<script>
+  var API_URL = "https://script.google.com/macros/s/AKfycbzcB84pn8jd3mFZgVLNLRVPqbH-xVIYMMj8hvEacUtEhcDJ0Wtfnpoy06XGJhf8VOAL/exec";
+  var AUTH_KEY = "WKUGG_APK_AUTH_V2";
+  var LOCAL_SENT_KEY = "WKUGG_APK_SENT_V2";
+  var SYNC_QUEUE_KEY = "WKUGG_APK_SYNC_Q_V2";
+  var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  var S = {
+    token: "",
+    user: null,
+    tab: "SEND",
+    campaigns: [],
+    campaignId: "",
+    cohort: "ALL",
+    adminFather: "ALL",
+    famFilter: "ALL",
+    doneFilter: "UNDONE",
+    botFilter: "ALL",
+    fathers: [],
+    students: [],
+    families: [],
+    filtered: [],
+    localSent: {},
+    syncQueue: [],
+    pageLimit: 40,
+    pvMode: "TG",
+    activeTa: "ceTgM"
+  };
+
+  function handleAndroidBack() {
+    var ids = ["filterSheet", "previewSheet", "campEditorSheet"];
+    for (var i = 0; i < ids.length; i++) {
+      if (document.getElementById(ids[i]).classList.contains("open")) {
+        closeSheets();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function closeSheets() {
+    ["filterSheet", "previewSheet", "campEditorSheet"].forEach(function(id) {
+      document.getElementById(id).classList.remove("open");
+    });
+  }
+
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.style.display = "block";
+    setTimeout(function() { t.style.display = "none"; }, 2500);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function loadStorage() {
+    try { S.localSent = JSON.parse(localStorage.getItem(LOCAL_SENT_KEY) || "{}") || {}; } catch(e) { S.localSent = {}; }
+    try { S.syncQueue = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]") || []; } catch(e) { S.syncQueue = []; }
+  }
+  function saveStorage() {
+    try { localStorage.setItem(LOCAL_SENT_KEY, JSON.stringify(S.localSent)); } catch(e){}
+    try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(S.syncQueue)); } catch(e){}
+    document.getElementById("syncBtn").textContent = "☁️ " + S.syncQueue.length;
+  }
+
+  function apiPost(payload, cb) {
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) { cb(null, res); })
+    .catch(function(err) { cb(err || new Error("Network error"), null); });
+  }
+
+  function doLogin() {
+    var phone = document.getElementById("phoneInp").value.trim();
+    var pin = document.getElementById("pinInp").value.trim();
+    var err = document.getElementById("loginErr");
+    err.textContent = "";
+    if (!phone || !pin) { err.textContent = "እባክዎ ስልክ ቁጥር እና PIN ያስገቡ።"; return; }
+
+    var btn = document.getElementById("loginBtn");
+    btn.disabled = true; btn.textContent = "በማረጋገጥ ላይ...";
+
+    apiPost({ remedialAction: "app_login", phone: phone, pin: pin }, function(netErr, res) {
+      btn.disabled = false; btn.textContent = "ግባና ዝርዝሬን ክፈት";
+      if (netErr || !res || !res.ok) {
+        err.textContent = (res && res.msg) ? res.msg : "ኢንተርኔት አልተገኘም ወይም ሰርቨሩ አልመለሰም።";
+        return;
+      }
+      S.token = res.token;
+      S.user = res.user;
+      S.campaigns = res.campaigns || [];
+      S.fathers = res.fathers || [];
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify({ token: S.token, user: S.user })); } catch(e){}
+      enterMainApp();
+    });
+  }
+
+  function enterMainApp() {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+    document.getElementById("syncBtn").textContent = "☁️ " + S.syncQueue.length;
+
+    var u = S.user || {};
+    document.getElementById("tbName").textContent = "☧ " + (u.name || "አባል");
+    var isParent = (u.role === "PARENT");
+    var isFather = (u.role === "FATHER");
+
+    document.getElementById("tbScope").textContent = isParent
+      ? ("👨👩 የቤተሰብ ወላጅ • " + u.familyScope + " ብቻ")
+      : (isFather ? ("⛪ " + u.fatherScope + " • የራስዎ ቤተሰቦች ብቻ") : "👑 ዋና አስተባባሪ • 13 ንቁ አባቶች");
+
+    // Role-Tailored Navigation!
+    if (isParent) {
+      S.cohort = "ALL";
+      document.getElementById("bottomNav").style.display = "none";
+      document.getElementById("nextBar").classList.add("solo");
+      document.body.style.paddingBottom = "82px";
+      switchTab("SEND");
+    } else {
+      document.getElementById("bottomNav").style.display = "flex";
+      document.getElementById("nextBar").classList.remove("solo");
+      document.body.style.paddingBottom = "138px";
+      // Father Coordinators land on Family Progress Monitor first (decentralized oversight!)
+      switchTab(isFather ? "FAMS" : "SEND");
+    }
+
+    pickBestCampaign();
+    var ac = getActiveCampaign();
+    if (u.role === "ADMIN") {
+      if (ac && ac.targetFather && ac.targetFather !== "ALL") {
+        S.adminFather = ac.targetFather;
+      } else if (S.fathers && S.fathers.length > 0 && S.adminFather === "ALL") {
+        S.adminFather = S.fathers[0];
+      }
+      renderTopFatherBar();
+    }
+    loadStudents();
+  }
+
+  function renderTopFatherBar() {
+    var wrap = document.getElementById("adminFatherBar");
+    if (!S.user || S.user.role !== "ADMIN") { wrap.style.display = "none"; return; }
+    wrap.style.display = "block";
+    var sel = document.getElementById("topFatherSel");
+    sel.innerHTML = S.fathers.map(function(f) {
+      return '<option value="' + esc(f) + '">⛪ ' + esc(f) + '</option>';
+    }).join("") + '<option value="ALL">🌐 ሁሉም 13 አባቶች (በአንድ ላይ)</option>';
+    if (S.adminFather && (S.adminFather === "ALL" || S.fathers.indexOf(S.adminFather) >= 0)) {
+      sel.value = S.adminFather;
+    } else if (S.fathers.length > 0) {
+      S.adminFather = S.fathers[0];
+      sel.value = S.adminFather;
+    }
+  }
+
+  function onTopFatherChange(val) {
+    S.adminFather = val;
+    S.famFilter = "ALL";
+    S.pageLimit = 40;
+    loadStudents();
+  }
+
+  function pickBestCampaign() {
+    if (!S.campaigns || S.campaigns.length === 0) { S.campaignId = ""; return; }
+    if (S.campaignId && S.campaigns.some(function(c){ return c.id === S.campaignId; })) return;
+    S.campaignId = S.campaigns[0].id;
+  }
+
+  function getActiveCampaign() {
+    for (var i = 0; i < S.campaigns.length; i++) {
+      if (S.campaigns[i].id === S.campaignId) return S.campaigns[i];
+    }
+    return S.campaigns[0] || null;
+  }
+
+  function switchTab(t) {
+    S.tab = t;
+    document.getElementById("viewSend").style.display = (t === "SEND") ? "block" : "none";
+    document.getElementById("viewFams").style.display = (t === "FAMS") ? "block" : "none";
+    document.getElementById("viewCamps").style.display = (t === "CAMPS") ? "block" : "none";
+    document.getElementById("nextBar").style.display = (t === "SEND") ? "block" : "none";
+
+    document.getElementById("navSend").classList.toggle("active", t === "SEND");
+    document.getElementById("navFams").classList.toggle("active", t === "FAMS");
+    document.getElementById("navCamps").classList.toggle("active", t === "CAMPS");
+
+    if (t === "FAMS") renderFamilies();
+    if (t === "CAMPS") renderCampaignsTab();
+  }
+
+  function refreshAll() {
+    toast("በማደስ ላይ...");
+    apiPost({ remedialAction: "app_campaigns", token: S.token }, function(err, res) {
+      if (!err && res && res.ok) {
+        S.campaigns = res.campaigns || [];
+        pickBestCampaign();
+      }
+      loadStudents();
+      if (S.tab === "CAMPS") renderCampaignsTab();
+    });
+  }
+
+  function loadStudents() {
+    S.students = [];
+    S.families = [];
+    S.filtered = [];
+    document.getElementById("stuListBox").innerHTML = '<div class="stu-card" style="text-align:center;font-weight:800;color:var(--navy)">⏳ ዝርዝሩን በማምጣት ላይ...</div>';
+    document.getElementById("famListBox").innerHTML = '<div class="fam-card" style="text-align:center;font-weight:800;color:var(--navy)">⏳ በመጫን ላይ...</div>';
+    apiPost({
+      remedialAction: "app_students",
+      token: S.token,
+      campaignId: S.campaignId,
+      cohort: "ALL",
+      fatherFilter: S.adminFather
+    }, function(err, res) {
+      if (err || !res) {
+        document.getElementById("stuListBox").innerHTML = '<div class="stu-card" style="text-align:center;color:var(--danger);font-weight:800">ኢንተርኔት አልተገኘም — «↻» ይጫኑ።</div>';
+        return;
+      }
+      if (res.authExpired) { logout(); return; }
+      if (!res.ok) { toast(res.msg || "ስህተት ተፈጥሯል።"); return; }
+
+      if (res.fathers && res.fathers.length > 0) { S.fathers = res.fathers; renderTopFatherBar(); }
+      S.families = res.families || [];
+      S.students = (res.list || []).map(function(a) {
+        return {
+          id: a[0], name: a[1], greet: a[2], gen: a[3], phone: a[4],
+          father: a[5], famId: a[6], famFather: a[7], famMother: a[8],
+          loc: a[9], onBot: a[10] === 1, cohort: a[11], serverSent: a[12] || ""
+        };
+      });
+      renderStudents();
+      if (S.tab === "FAMS") renderFamilies();
+    });
+  }
+
+  function sentKey(st) { return S.campaignId + "|" + st.phone; }
+  function getSentStatus(st) { return st.serverSent || S.localSent[sentKey(st)] || ""; }
+
+  /* ===================== MESSAGE BUILDER (TG FULL vs SMS SHORT) ===================== */
+
+  function buildStudentMessage(st, channel) {
+    var c = getActiveCampaign();
+    if (!c) return "ሰላም " + st.greet + "!";
+    var isF = (st.gen === "F");
+    var tpl = "";
+    if (channel === "SMS") {
+      tpl = (isF && c.smsFemale) ? c.smsFemale : (c.smsMale || c.tgMale || "");
+    } else {
+      tpl = (isF && c.tgFemale) ? c.tgFemale : (c.tgMale || "");
+    }
+
+    var fT = isF ? "አባትሽ" : "አባትህ";
+    var mT = isF ? "እናትሽ" : "እናትህ";
+    var parentPhrase = "";
+    if (st.famFather && st.famMother) parentPhrase = "— የቤተሰብ " + fT + " " + st.famFather + " እና " + mT + " " + st.famMother + " ነን";
+    else if (st.famFather) parentPhrase = "— የቤተሰብ " + fT + " " + st.famFather + " ነኝ";
+    else if (st.famMother) parentPhrase = "— የቤተሰብ " + mT + " " + st.famMother + " ነኝ";
+    else parentPhrase = "ነን";
+
+    var botUrl = (st.cohort === "REMEDIAL")
+      ? "https://t.me/WKUGG_19_Bot?start=remedial"
+      : "https://t.me/WKUGG_19_Bot";
+
+    return tpl
+      .replace(/\{ስም\}/g, st.greet || st.name)
+      .replace(/\{ሙሉ_ስም\}/g, st.name)
+      .replace(/\{ንስሐ_አባት\}/g, st.father || "የግቢ ጉባኤ")
+      .replace(/\{ቤተሰብ\}/g, st.famId || "ቤተሰብ")
+      .replace(/\{አባት\}/g, st.famFather || "የቤተሰብ አባት")
+      .replace(/\{እናት\}/g, st.famMother || "የቤተሰብ እናት")
+      .replace(/\{ወላጅ\}/g, parentPhrase)
+      .replace(/\{ቦታ\}/g, c.place || "በቅርቡ ይገለጻል")
+      .replace(/\{ሰዓት\}/g, c.time || "በቅርቡ ይገለጻል")
+      .replace(/\{ቦት_ሊንክ\}/g, botUrl);
+  }
+
+  /* ===================== TAB 1: STUDENTS LIST ===================== */
+
+  function renderStudents() {
+    var c = getActiveCampaign();
+    var scopeTag = (c && c.targetFather && c.targetFather !== "ALL")
+      ? ('<span class="ev-tag">🔒 ' + esc(c.targetFather) + ' ብቻ</span>')
+      : '';
+    document.getElementById("evTitle").innerHTML = esc(c ? c.title : "መልዕክት የለም") + scopeTag;
+    document.getElementById("evMeta").textContent = c ? ("📍 " + (c.place || "-") + " • ⏰ " + (c.time || "-")) : "";
+
+    var regAllCnt = 0, remAllCnt = 0;
+    S.students.forEach(function(x) { if (x.cohort === "REMEDIAL") remAllCnt++; else regAllCnt++; });
+
+    var q = document.getElementById("searchInp").value.trim().toLowerCase();
+    var base = S.students.filter(function(st) {
+      if (S.cohort === "REMEDIAL" && st.cohort !== "REMEDIAL") return false;
+      if (S.cohort === "REGULAR" && st.cohort !== "REGULAR") return false;
+      if (S.famFilter !== "ALL" && st.famId !== S.famFilter) return false;
+      if (S.botFilter === "NO" && st.onBot) return false;
+      if (S.botFilter === "YES" && !st.onBot) return false;
+      if (q) {
+        var hay = (st.name + " " + st.phone + " " + st.famId + " " + st.loc + " " + st.father).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var doneCnt = 0;
+    base.forEach(function(x) { if (getSentStatus(x)) doneCnt++; });
+    var pct = base.length ? Math.round((doneCnt / base.length) * 100) : 0;
+    document.getElementById("evStatNum").textContent = doneCnt + "/" + base.length;
+    document.getElementById("progBar").style.width = pct + "%";
+
+    // Instant 0ms Cohort Tabs + Active Filter Chips
+    var chips = [];
+    chips.push('<button type="button" class="mini-chip ' + (S.cohort === "ALL" ? 'dark' : '') + '" onclick="setCohortQuick('ALL')">📋 ሁሉም (' + S.students.length + ')</button>');
+    chips.push('<button type="button" class="mini-chip ' + (S.cohort === "REGULAR" ? 'dark' : '') + '" onclick="setCohortQuick('REGULAR')">🎓 ነባር (' + regAllCnt + ')</button>');
+    chips.push('<button type="button" class="mini-chip ' + (S.cohort === "REMEDIAL" ? 'dark' : '') + '" onclick="setCohortQuick('REMEDIAL')">🌱 ሬሜዲያል (' + remAllCnt + ')</button>');
+    if (S.famFilter !== "ALL") {
+      chips.push('<button type="button" class="mini-chip amber" onclick="clearFamFilter()">🏠 ' + esc(S.famFilter) + ' ✕</button>');
+    }
+    chips.push('<button type="button" class="mini-chip ' + (S.doneFilter === "UNDONE" ? 'green' : '') + '" onclick="toggleDoneFilterQuick()">' +
+      (S.doneFilter === "UNDONE" ? ("ቀሪ (" + (base.length - doneCnt) + ")") : ("ተልኳል+ቀሪ")) + '</button>');
+    if (S.botFilter !== "ALL") {
+      chips.push('<button type="button" class="mini-chip" onclick="S.botFilter=\'ALL\';renderStudents()">' + (S.botFilter === "NO" ? "⚪ ቦት የሌላቸው ✕" : "🟢 ቦት ያላቸው ✕") + '</button>');
+    }
+    document.getElementById("chipStrip").innerHTML = chips.join("");
+
+    S.filtered = base.filter(function(st) {
+      return S.doneFilter === "ALL" || !getSentStatus(st);
+    });
+
+    var box = document.getElementById("stuListBox");
+    var moreBtn = document.getElementById("moreBtn");
+    if (S.filtered.length === 0) {
+      box.innerHTML = '<div class="stu-card" style="text-align:center;color:var(--sms);font-weight:800;padding:28px">🎉 በዚህ ዝርዝር ለሁሉም ተልኳል!</div>';
+      moreBtn.style.display = "none";
+      updateDock();
+      return;
+    }
+
+    var slice = S.filtered.slice(0, S.pageLimit);
+    box.innerHTML = slice.map(function(st, idx) {
+      var stCh = getSentStatus(st);
+      var isDone = Boolean(stCh);
+      var parTxt = (st.famFather || st.famMother)
+        ? ("👨 " + (st.famFather || "-") + " • 👩 " + (st.famMother || "-"))
+        : ("⛪ " + (st.father || "-"));
+
+      return '<div class="stu-card ' + (isDone ? 'done' : '') + '">' +
+        '<div class="stu-head">' +
+          '<div style="min-width:0">' +
+            '<div class="stu-name">' + (idx + 1) + '. ' + esc(st.name) + (st.onBot ? ' 🟢' : ' ⚪') +
+              (isDone ? '<span class="done-badge">✓ ' + esc(stCh) + '</span>' : '') + '</div>' +
+            '<div class="stu-sub">' + esc(st.phone) + ' • <b>' + esc(st.famId || "-") + '</b> • ' + esc(st.loc) + '</div>' +
+            '<div class="stu-par">' + esc(parTxt) + '</div>' +
+          '</div>' +
+          '<button type="button" class="chk-btn" onclick="toggleDoneIdx(' + idx + ')">' + (isDone ? '✓' : '') + '</button>' +
+        '</div>' +
+        '<div class="act-row">' +
+          '<button type="button" class="act-btn b-tg" onclick="triggerSend(' + idx + ',\'TG\')">💬 TG Inbox</button>' +
+          '<button type="button" class="act-btn b-sms" onclick="triggerSend(' + idx + ',\'SMS\')">📩 SMS</button>' +
+          '<button type="button" class="act-btn b-call" onclick="triggerSend(' + idx + ',\'CALL\')">📞 ደውል</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    if (S.filtered.length > S.pageLimit) {
+      moreBtn.style.display = "block";
+      moreBtn.textContent = "⬇️ ተጨማሪ አሳይ (ቀሪ " + (S.filtered.length - S.pageLimit) + ")";
+    } else {
+      moreBtn.style.display = "none";
+    }
+    updateDock();
+  }
+
+  function showMore() { S.pageLimit += 40; renderStudents(); }
+  function setCohortQuick(c) { S.cohort = c; S.famFilter = "ALL"; S.pageLimit = 40; renderStudents(); }
+  function clearFamFilter() { S.famFilter = "ALL"; renderStudents(); }
+  function clearAdminFather() { S.adminFather = "ALL"; S.famFilter = "ALL"; loadStudents(); }
+  function toggleDoneFilterQuick() { S.doneFilter = (S.doneFilter === "UNDONE") ? "ALL" : "UNDONE"; renderStudents(); }
+
+  /* ===================== TAB 2: FAMILY LEADERS OVERSIGHT ===================== */
+
+  function renderFamilies() {
+    var q = (document.getElementById("famSearchInp").value || "").trim().toLowerCase();
+    // Recalculate live sent counts including localSent
+    var liveSentByFam = {};
+    S.students.forEach(function(st) {
+      if (!st.famId) return;
+      var k = st.father + "|" + st.famId.toUpperCase();
+      if (!liveSentByFam[k]) liveSentByFam[k] = { tot: 0, sent: 0 };
+      liveSentByFam[k].tot++;
+      if (getSentStatus(st)) liveSentByFam[k].sent++;
+    });
+
+    var fams = S.families.filter(function(f) {
+      if (S.cohort === "REMEDIAL" && f.cohort !== "REMEDIAL") return false;
+      if (S.cohort === "REGULAR" && f.cohort !== "REGULAR") return false;
+      if (!q) return true;
+      var hay = (f.famId + " " + f.father + " " + (f.fName || "") + " " + (f.mName || "")).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+
+    var box = document.getElementById("famListBox");
+    if (fams.length === 0) {
+      box.innerHTML = '<div class="fam-card" style="text-align:center;color:var(--soft);font-weight:800">ምንም ቤተሰብ አልተገኘም።</div>';
+      return;
+    }
+
+    var c = getActiveCampaign();
+    var cTitle = c ? c.title : "የንስሐ አባት ጉባኤ";
+    var cMeta = c ? ((c.place || "") + " " + (c.time || "")).trim() : "";
+
+    box.innerHTML = fams.map(function(f) {
+      var lk = f.father + "|" + f.famId.toUpperCase();
+      var tot = liveSentByFam[lk] ? liveSentByFam[lk].tot : f.total;
+      var sent = liveSentByFam[lk] ? liveSentByFam[lk].sent : f.sent;
+      var rem = Math.max(0, tot - sent);
+      var pct = tot ? Math.round((sent / tot) * 100) : 0;
+
+      var nudgeMsg = function(pName, isMom) {
+        return "ሰላም ውድ " + (isMom ? "እህታችን " : "ወንድማችን ") + (pName || "") + " 🤍\n" +
+          "ለ«" + cTitle + "» (" + cMeta + ") በ" + f.famId + " (" + f.father + ") ቤተሰብ ውስጥ ቀሪ " + rem + " ልጆች ስላሉ፣ እባክዎ በአፑ (በራስዎ ስልክ + PIN: 2019) ገብተው የራስዎን ልጆች ብቻ ይጥሯቸው! እግዚአብሔር ይባርክዎት!";
+      };
+
+      var fRow = f.fName
+        ? '<div class="par-row"><div class="par-name">👨 አባት፦ ' + esc(f.fName) + (f.fPh ? ('<div style="font-size:10.5px;color:var(--soft)">' + esc(f.fPh) + '</div>') : '') + '</div>' +
+          (f.fPh ? ('<div class="par-acts">' +
+            '<button class="tiny-btn b-tg" onclick="nudgeParent(\'' + esc(f.fPh) + '\',\'' + esc(nudgeMsg(f.fName,false)).replace(/'/g,"\\'") + '\',\'TG\')">💬 TG</button>' +
+            '<button class="tiny-btn b-sms" onclick="nudgeParent(\'' + esc(f.fPh) + '\',\'' + esc(nudgeMsg(f.fName,false)).replace(/'/g,"\\'") + '\',\'SMS\')">📩 SMS</button>' +
+            '<button class="tiny-btn b-call" onclick="nudgeParent(\'' + esc(f.fPh) + '\',\'\',\'CALL\')">📞</button>' +
+          '</div>') : '') + '</div>'
+        : '';
+
+      var mRow = f.mName
+        ? '<div class="par-row"><div class="par-name">👩 እናት፦ ' + esc(f.mName) + (f.mPh ? ('<div style="font-size:10.5px;color:var(--soft)">' + esc(f.mPh) + '</div>') : '') + '</div>' +
+          (f.mPh ? ('<div class="par-acts">' +
+            '<button class="tiny-btn b-tg" onclick="nudgeParent(\'' + esc(f.mPh) + '\',\'' + esc(nudgeMsg(f.mName,true)).replace(/'/g,"\\'") + '\',\'TG\')">💬 TG</button>' +
+            '<button class="tiny-btn b-sms" onclick="nudgeParent(\'' + esc(f.mPh) + '\',\'' + esc(nudgeMsg(f.mName,true)).replace(/'/g,"\\'") + '\',\'SMS\')">📩 SMS</button>' +
+            '<button class="tiny-btn b-call" onclick="nudgeParent(\'' + esc(f.mPh) + '\',\'\',\'CALL\')">📞</button>' +
+          '</div>') : '') + '</div>'
+        : '';
+
+      return '<div class="fam-card ' + (rem === 0 ? 'complete' : '') + '">' +
+        '<div class="fam-top">' +
+          '<div class="fam-id">' + (f.cohort === "REMEDIAL" ? "🌱 " : "🎓 ") + esc(f.famId) + ' <span style="font-size:11px;color:var(--soft);font-weight:700">• ' + esc(f.father) + '</span></div>' +
+          '<div class="fam-stat ' + (rem === 0 ? 'ok' : '') + '">' + (rem === 0 ? "✓ ተጠናቋል" : ("ቀሪ " + rem + " / " + tot)) + '</div>' +
+        '</div>' +
+        '<div class="prog-wrap"><div class="prog-bar" style="width:' + pct + '%"></div></div>' +
+        fRow + mRow +
+        '<button type="button" class="fam-open-btn" onclick="openFamilyKids(\'' + esc(f.famId) + '\')">👥 የዚህን ቤተሰብ ልጆች ክፈት (' + tot + ')</button>' +
+      '</div>';
+    }).join("");
+  }
+
+  function nudgeParent(phone, msg, kind) {
+    var hasBridge = (typeof window.AndroidBridge !== "undefined" && window.AndroidBridge);
+    if (kind === "TG") {
+      if (hasBridge) {
+        window.AndroidBridge.openTelegram(phone, msg);
+      } else {
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg); } catch(e){}
+        var nUrl = "https://t.me/+251" + phone.replace(/\D/g,"").slice(-9) + "?text=" + encodeURIComponent(msg);
+        if (IS_IOS) window.location.href = nUrl;
+        else window.open(nUrl, "_blank");
+      }
+    } else if (kind === "SMS") {
+      if (hasBridge) window.AndroidBridge.openSms(phone, msg);
+      else window.location.href = "sms:" + encodeURIComponent(phone) + (IS_IOS ? "&" : "?") + "body=" + encodeURIComponent(msg);
+    } else {
+      if (hasBridge) window.AndroidBridge.openDialer(phone);
+      else window.location.href = "tel:" + encodeURIComponent(phone);
+    }
+  }
+
+  function openFamilyKids(famId) {
+    S.famFilter = famId;
+    switchTab("SEND");
+    renderStudents();
+  }
+
+  /* ===================== TAB 3: CAMPAIGNS (PER-FATHER ISOLATION!) ===================== */
+
+  function renderCampaignsTab() {
+    var box = document.getElementById("campListBox");
+    if (!S.campaigns || S.campaigns.length === 0) {
+      box.innerHTML = '<div class="camp-card" style="text-align:center;color:var(--soft)">ምንም መልዕክት የለም — «➕ አዲስ» ይጫኑ።</div>';
+      return;
+    }
+    box.innerHTML = S.campaigns.map(function(c, idx) {
+      var isSel = (c.id === S.campaignId);
+      var isAll = (!c.targetFather || c.targetFather === "ALL");
+      var canEdit = (S.user && (S.user.role === "ADMIN" || (S.user.role === "FATHER" && !isAll)));
+      return '<div class="camp-card ' + (isSel ? 'selected' : '') + '">' +
+        '<span class="camp-scope ' + (isAll ? 'sc-all' : 'sc-one') + '">' +
+          (isAll ? '🌐 ለሁሉም 13 አባቶች (Global)' : ('🔒 ለ' + esc(c.targetFather) + ' ብቻ')) +
+        '</span>' +
+        '<div style="font-size:14.5px;font-weight:800;color:var(--navy)">' + esc(c.title) + (c.status !== "ACTIVE" ? ' <span style="color:var(--danger);font-size:11px">[ARCHIVED]</span>' : '') + '</div>' +
+        '<div style="font-size:11.5px;color:var(--soft);margin-top:3px">📍 ' + esc(c.place || "-") + ' • ⏰ ' + esc(c.time || "-") + '</div>' +
+        '<div style="display:flex;gap:7px;margin-top:10px">' +
+          '<button type="button" class="pill-btn ' + (isSel ? 'active' : '') + '" style="flex:1;justify-content:center" onclick="selectCampaign(\'' + esc(c.id) + '\')">' + (isSel ? '✓ ተመርጧል' : 'ይህን ምረጥ') + '</button>' +
+          (canEdit
+            ? '<button type="button" class="pill-btn" onclick="openCampEditor(' + idx + ', false)">✏️ አስተካክል</button>'
+            : '<button type="button" class="pill-btn" onclick="openCampEditor(' + idx + ', true)">✨ ለእኛ ቅጂ ፍጠር</button>') +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function selectCampaign(cid) {
+    S.campaignId = cid;
+    var c = getActiveCampaign();
+    if (S.user && S.user.role === "ADMIN" && c && c.targetFather && c.targetFather !== "ALL") {
+      S.adminFather = c.targetFather;
+      S.famFilter = "ALL";
+      renderTopFatherBar();
+    }
+    toast("✓ መልዕክቱ ተመርጧል!");
+    switchTab("SEND");
+    loadStudents();
+  }
+
+  function openCampEditor(idx, forceNew) {
+    var c = (idx != null && S.campaigns[idx]) ? S.campaigns[idx] : null;
+    var isNew = forceNew || !c;
+    document.getElementById("ceTitle").textContent = isNew ? "➕ አዲስ ራሱን የቻለ መልዕክት ፍጠር" : "✏️ መልዕክቱን አስተካክል";
+    document.getElementById("ceId").value = isNew ? "" : c.id;
+
+    // Populate targetFather dropdown (STRICTLY prevents accidental cross-father overwrite!)
+    var sel = document.getElementById("ceTargetFather");
+    if (S.user && S.user.role === "FATHER") {
+      sel.innerHTML = '<option value="' + esc(S.user.fatherScope) + '">🔒 ' + esc(S.user.fatherScope) + ' ብቻ</option>';
+    } else {
+      var opts = '<option value="ALL">🌐 ሁሉም 13 አባቶች (Global)</option>' +
+        S.fathers.map(function(f) { return '<option value="' + esc(f) + '">🔒 ' + esc(f) + ' ብቻ</option>'; }).join("");
+      sel.innerHTML = opts;
+      var defTarget = c ? (c.targetFather || "ALL") : (S.adminFather !== "ALL" ? S.adminFather : "ALL");
+      sel.value = defTarget;
+    }
+
+    document.getElementById("ceCampTitle").value = c ? c.title : "";
+    document.getElementById("cePlace").value = c ? c.place : "";
+    document.getElementById("ceTime").value = c ? c.time : "";
+    document.getElementById("ceTgM").value = c ? (c.tgMale || "") : "";
+    document.getElementById("ceTgF").value = c ? (c.tgFemale || "") : "";
+    document.getElementById("ceSmsM").value = c ? (c.smsMale || "") : "";
+    document.getElementById("ceSmsF").value = c ? (c.smsFemale || "") : "";
+    document.getElementById("ceSaveCopyBtn").style.display = (!isNew && c) ? "block" : "none";
+    document.getElementById("campEditorSheet").classList.add("open");
+  }
+
+  function insertTag(tag) {
+    var ta = document.getElementById(S.activeTa || "ceTgM");
+    var start = ta.selectionStart || ta.value.length;
+    var end = ta.selectionEnd || ta.value.length;
+    ta.value = ta.value.substring(0, start) + tag + ta.value.substring(end);
+    ta.focus();
+  }
+
+  function saveCampaign(saveAsNew) {
+    var payload = {
+      id: saveAsNew ? "" : document.getElementById("ceId").value.trim(),
+      saveAsNew: Boolean(saveAsNew),
+      targetFather: document.getElementById("ceTargetFather").value,
+      title: document.getElementById("ceCampTitle").value.trim(),
+      place: document.getElementById("cePlace").value.trim(),
+      time: document.getElementById("ceTime").value.trim(),
+      tgMale: document.getElementById("ceTgM").value.trim(),
+      tgFemale: document.getElementById("ceTgF").value.trim(),
+      smsMale: document.getElementById("ceSmsM").value.trim(),
+      smsFemale: document.getElementById("ceSmsF").value.trim(),
+      audience: "ALL",
+      status: "ACTIVE"
+    };
+    if (!payload.title || !payload.tgMale) { toast("እባክዎ ርዕስ እና የTelegram መልዕክት ያስገቡ!"); return; }
+
+    var btn = document.getElementById("ceSaveBtn");
+    btn.disabled = true; btn.textContent = "በማስቀመጥ ላይ...";
+    apiPost({ remedialAction: "app_save_campaign", token: S.token, campaign: payload }, function(err, res) {
+      btn.disabled = false; btn.textContent = "💾 አስቀምጥ";
+      if (err || !res || !res.ok) { toast((res && res.msg) ? res.msg : "ማስቀመጥ አልተቻለም።"); return; }
+      S.campaigns = res.campaigns || [];
+      S.campaignId = res.campaignId || S.campaignId;
+      closeSheets();
+      toast("✅ ተቀምጧል (ሌሎች አባቶች አልተነኩም!)");
+      renderCampaignsTab();
+      loadStudents();
+    });
+  }
+
+  /* ===================== FILTER & PREVIEW SHEETS ===================== */
+
+  function openFilterSheet() {
+    var cSel = document.getElementById("fCampSel");
+    cSel.innerHTML = S.campaigns.map(function(c) {
+      var tag = (c.targetFather && c.targetFather !== "ALL") ? (" [" + c.targetFather + "]") : "";
+      return '<option value="' + esc(c.id) + '">' + esc(c.title + tag) + '</option>';
+    }).join("");
+    cSel.value = S.campaignId;
+
+    var isAdmin = (S.user && S.user.role === "ADMIN");
+    document.getElementById("fAdminFatherWrap").style.display = isAdmin ? "block" : "none";
+    if (isAdmin) {
+      var fSel = document.getElementById("fAdminFatherSel");
+      fSel.innerHTML = '<option value="ALL">ሁሉም 13 ንስሐ አባቶች</option>' +
+        S.fathers.map(function(f) { return '<option value="' + esc(f) + '">' + esc(f) + '</option>'; }).join("");
+      fSel.value = S.adminFather;
+    }
+
+    var cohSel = document.getElementById("fCohortSel");
+    cohSel.value = S.cohort;
+    cohSel.onchange = function() { populateFamilyDropdown(cohSel.value); };
+    document.getElementById("fDoneSel").value = S.doneFilter;
+    document.getElementById("fBotSel").value = S.botFilter;
+    populateFamilyDropdown(S.cohort);
+
+    document.getElementById("filterSheet").classList.add("open");
+  }
+
+  function populateFamilyDropdown(forCohort) {
+    var fams = {};
+    S.students.forEach(function(st) {
+      if (forCohort === "REMEDIAL" && st.cohort !== "REMEDIAL") return;
+      if (forCohort === "REGULAR" && st.cohort !== "REGULAR") return;
+      if (st.famId) fams[st.famId] = (fams[st.famId] || 0) + 1;
+    });
+    var famKeys = Object.keys(fams).sort();
+    var fmSel = document.getElementById("fFamSel");
+    fmSel.innerHTML = '<option value="ALL">ሁሉም ቤተሰቦች (' + famKeys.length + ')</option>' +
+      famKeys.map(function(k) { return '<option value="' + esc(k) + '">' + esc(k) + ' (' + fams[k] + ')</option>'; }).join("");
+    fmSel.value = (S.famFilter && fams[S.famFilter]) ? S.famFilter : "ALL";
+  }
+
+  function applyFilters() {
+    var newCamp = document.getElementById("fCampSel").value;
+    var newCohort = document.getElementById("fCohortSel").value;
+    var newFather = (S.user && S.user.role === "ADMIN") ? document.getElementById("fAdminFatherSel").value : S.adminFather;
+    var needReload = (newCamp !== S.campaignId || newFather !== S.adminFather);
+
+    S.campaignId = newCamp;
+    S.cohort = newCohort;
+    S.adminFather = newFather;
+    if (S.user && S.user.role === "ADMIN") renderTopFatherBar();
+    S.famFilter = needReload ? "ALL" : document.getElementById("fFamSel").value;
+    S.doneFilter = document.getElementById("fDoneSel").value;
+    S.botFilter = document.getElementById("fBotSel").value;
+    S.pageLimit = 40;
+    closeSheets();
+
+    if (needReload) loadStudents();
+    else {
+      renderStudents();
+      if (S.tab === "FAMS") renderFamilies();
+    }
+  }
+
+  function openPreviewSheet() {
+    document.getElementById("previewSheet").classList.add("open");
+    setPvMode(S.pvMode);
+  }
+  function setPvMode(m) {
+    S.pvMode = m;
+    document.getElementById("pvBtnTg").classList.toggle("active", m === "TG");
+    document.getElementById("pvBtnSms").classList.toggle("active", m === "SMS");
+    var sample = S.filtered[0] || S.students[0] || {
+      name: "ቃልኪዳን አበበ", greet: "ቃልኪዳን", gen: "F", father: "መሪጌታ ሰሎሞን",
+      famId: "REM-FAM-01", famFather: "ዳግም", famMother: "እሴተ", cohort: "REMEDIAL"
+    };
+    document.getElementById("pvBox").textContent = buildStudentMessage(sample, m);
+  }
+  function copyPreview() {
+    var txt = document.getElementById("pvBox").textContent || "";
+    if (typeof window.AndroidBridge !== "undefined" && window.AndroidBridge) {
+      window.AndroidBridge.copyText(txt);
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt); toast("📋 ኮፒ ሆኗል!");
+    }
+  }
+
+  /* ===================== NATIVE SEND & AUTO-NEXT ===================== */
+
+  function getNextUnsent() {
+    for (var i = 0; i < S.filtered.length; i++) {
+      if (!getSentStatus(S.filtered[i])) return S.filtered[i];
+    }
+    return null;
+  }
+
+  function updateDock() {
+    var nxt = getNextUnsent();
+    var dTg = document.getElementById("dockTg");
+    var dSms = document.getElementById("dockSms");
+    var dCall = document.getElementById("dockCall");
+    if (!nxt) {
+      dTg.textContent = "🎉 ሁሉም ተልከዋል";
+      dSms.textContent = "✓ ተጠናቋል";
+      dCall.textContent = "📞";
+      return;
+    }
+    dTg.textContent = "💬 TG ▸ " + nxt.greet;
+    dSms.textContent = "📩 SMS ▸ " + nxt.greet;
+    dCall.textContent = "📞 ደውል";
+  }
+
+  function launchNative(st, kind) {
+    var msg = buildStudentMessage(st, kind);
+    var hasBridge = (typeof window.AndroidBridge !== "undefined" && window.AndroidBridge);
+    if (kind === "TG") {
+      if (hasBridge) {
+        window.AndroidBridge.openTelegram(st.phone, msg);
+      } else {
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg); } catch(e){}
+        var tgUrl = "https://t.me/+251" + st.phone.replace(/\D/g,"").slice(-9) + "?text=" + encodeURIComponent(msg);
+        if (IS_IOS) window.location.href = tgUrl;
+        else window.open(tgUrl, "_blank");
+      }
+      toast("💬 Telegram ▸ " + st.greet);
+    } else if (kind === "SMS") {
+      if (hasBridge) window.AndroidBridge.openSms(st.phone, msg);
+      else window.location.href = "sms:" + encodeURIComponent(st.phone) + (IS_IOS ? "&" : "?") + "body=" + encodeURIComponent(msg);
+      toast("📩 SMS ▸ " + st.greet);
+    } else {
+      if (hasBridge) window.AndroidBridge.openDialer(st.phone);
+      else window.location.href = "tel:" + encodeURIComponent(st.phone);
+    }
+  }
+
+  function recordSent(st, kind) {
+    var k = sentKey(st);
+    if (!getSentStatus(st)) {
+      S.localSent[k] = kind;
+      S.syncQueue.push({
+        campId: S.campaignId, phone: st.phone, name: st.name,
+        father: st.father, famId: st.famId, channel: kind
+      });
+      saveStorage();
+      renderStudents();
+      if (S.syncQueue.length >= 4) syncQueueNow(false);
+    }
+  }
+
+  function triggerSend(idx, kind) {
+    var st = S.filtered[idx];
+    if (!st) return;
+    launchNative(st, kind);
+    setTimeout(function() { recordSent(st, kind); }, 180);
+  }
+
+  function onDockTap(kind) {
+    var nxt = getNextUnsent();
+    if (!nxt) { toast("በዚህ ዝርዝር ሁሉም ተልከዋል!"); return; }
+    launchNative(nxt, kind);
+    setTimeout(function() { recordSent(nxt, kind); }, 180);
+  }
+
+  function toggleDoneIdx(idx) {
+    var st = S.filtered[idx];
+    if (!st) return;
+    var k = sentKey(st);
+    if (S.localSent[k]) {
+      delete S.localSent[k];
+      S.syncQueue = S.syncQueue.filter(function(q){ return !(q.campId === S.campaignId && q.phone === st.phone); });
+      saveStorage();
+      renderStudents();
+    } else if (!st.serverSent) {
+      recordSent(st, "OK");
+    }
+  }
+
+  function syncQueueNow(showMsg) {
+    if (S.syncQueue.length === 0) { if (showMsg) toast("ሁሉም ሺት ላይ ተመዝግበዋል!"); return; }
+    var byCamp = {};
+    S.syncQueue.forEach(function(item) {
+      if (!byCamp[item.campId]) byCamp[item.campId] = [];
+      byCamp[item.campId].push(item);
+    });
+    var firstCamp = Object.keys(byCamp)[0];
+    var batch = byCamp[firstCamp];
+    if (showMsg) toast("በመመዝገብ ላይ...");
+
+    apiPost({ remedialAction: "app_mark_sent", token: S.token, campaignId: firstCamp, items: batch }, function(err, res) {
+      if (!err && res && res.ok) {
+        var phDone = {};
+        batch.forEach(function(b) { phDone[b.phone] = b.channel; });
+        S.students.forEach(function(st) { if (firstCamp === S.campaignId && phDone[st.phone]) st.serverSent = phDone[st.phone]; });
+        S.syncQueue = S.syncQueue.filter(function(q) { return !(q.campId === firstCamp && phDone[q.phone]); });
+        saveStorage();
+        if (showMsg) toast("✅ " + batch.length + " መረጃ ተመዝግቧል!");
+        if (S.syncQueue.length > 0) syncQueueNow(false);
+      } else if (showMsg) {
+        toast("ኔትወርክ አልተገኘም — ቆይተህ ሞክር።");
+      }
+    });
+  }
+
+  function logout() {
+    try { localStorage.removeItem(AUTH_KEY); } catch(e){}
+    location.reload();
+  }
+
+  (function init() {
+    loadStorage();
+    try {
+      var saved = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+      if (saved && saved.token && saved.user) {
+        S.token = saved.token;
+        S.user = saved.user;
+        apiPost({ remedialAction: "app_campaigns", token: S.token }, function(err, res) {
+          if (!err && res && res.ok) {
+            S.campaigns = res.campaigns || [];
+            enterMainApp();
+          } else if (res && res.authExpired) {
+            localStorage.removeItem(AUTH_KEY);
+          } else {
+            enterMainApp();
+          }
+        });
+      }
+    } catch(e){}
+  })();
+</script>
+</body>
+</html>
